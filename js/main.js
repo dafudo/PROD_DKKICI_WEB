@@ -12,13 +12,17 @@
   const menuButton = $('[data-menu-toggle]');
   const menu = $('.mobile-panel');
   const closeMenu = () => {
-    menu?.classList.remove('is-open');
+    if (!menu || !menu.classList.contains('is-open')) return;
+    if (menu.contains(document.activeElement)) menuButton.focus({preventScroll:true});
+    menu.inert = true;
+    menu.classList.remove('is-open');
     document.body.classList.remove('menu-open');
     menuButton?.setAttribute('aria-expanded','false');
     menu?.setAttribute('aria-hidden','true');
   };
   menuButton?.addEventListener('click', () => {
     const open = !menu.classList.contains('is-open');
+    menu.inert = !open;
     menu.classList.toggle('is-open',open);
     document.body.classList.toggle('menu-open',open);
     menuButton.setAttribute('aria-expanded',String(open));
@@ -28,64 +32,31 @@
   $$('a',menu || document.createElement('div')).forEach(a => a.addEventListener('click',closeMenu));
   window.addEventListener('keydown', e => { if(e.key==='Escape') closeMenu(); });
 
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if(entry.isIntersecting){ entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
-      });
-    }, { threshold: .08, rootMargin: '0px 0px -28px 0px' });
-    $$('.reveal').forEach(el => observer.observe(el));
-  } else $$('.reveal').forEach(el=>el.classList.add('is-visible'));
-
-  const filterButtons = $$('[data-filter]');
-  const search = $('[data-search]');
-  const cards = $$('[data-work-card]');
-  const counter = $('[data-archive-count]');
-  const empty = $('[data-empty]');
-  let currentFilter = 'all';
-  const update = () => {
-    const q = (search?.value || '').toLocaleLowerCase().trim();
-    let visible = 0;
-    cards.forEach(card => {
-      const matchType = currentFilter === 'all' || card.dataset.category === currentFilter;
-      const matchText = !q || (card.dataset.search || '').toLocaleLowerCase().includes(q);
-      const show = matchType && matchText;
-      card.hidden = !show;
-      if(show)visible++;
-    });
-    if(counter)counter.textContent = String(visible).padStart(2,'0');
-    if(empty)empty.style.display = visible === 0 ? 'block' : 'none';
-  };
-  filterButtons.forEach(button => button.addEventListener('click',() => {
-    currentFilter = button.dataset.filter;
-    filterButtons.forEach(b => b.setAttribute('aria-pressed',String(b === button)));
-    update();
-  }));
-  search?.addEventListener('input',update);
-  update();
-
-  const modal = $('[data-film-modal]');
-  const openFilm = $('[data-open-film]');
-  const modalClose = $('[data-close-film]');
-  const filmVideo = modal && $('video',modal);
-  const closeFilm = () => {
-    if(!modal)return;
-    modal.classList.remove('is-open');
-    modal.setAttribute('aria-hidden','true');
-    document.body.classList.remove('modal-open');
-    filmVideo?.pause();
-    openFilm?.focus();
-  };
-  openFilm?.addEventListener('click',() => {
-    modal?.classList.add('is-open');
-    modal?.setAttribute('aria-hidden','false');
-    document.body.classList.add('modal-open');
-    modalClose?.focus();
-    if(filmVideo && filmVideo.querySelector('source'))filmVideo.play().catch(()=>{});
+  window.matchMedia('(min-width:851px)').addEventListener('change',closeMenu);
+  document.addEventListener('keydown',event=>{
+    if(event.key!=='Tab'||!menu?.classList.contains('is-open'))return;
+    const last = menu.querySelector('nav a:last-child');
+    if(!event.shiftKey && document.activeElement===last){
+      event.preventDefault();menuButton.focus();
+    }else if(event.shiftKey && document.activeElement===menuButton){
+      event.preventDefault();last.focus();
+    }
   });
-  modalClose?.addEventListener('click',closeFilm);
-  modal?.addEventListener('click',e => { if(e.target === modal)closeFilm(); });
-  window.addEventListener('keydown',e=> { if(e.key==='Escape' && modal?.classList.contains('is-open'))closeFilm(); });
 
-  // Publication copying is handled by showcase.js using the canonical permalink.
+  // Optional motion. Content remains visible before enhancement and without JavaScript.
+  const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+  if ('IntersectionObserver' in window && motion.matches) {
+    const reveals = new IntersectionObserver(entries=>{
+      entries.forEach(({target,isIntersecting})=>{
+        if(!isIntersecting)return;
+        target.classList.add('entered');
+        reveals.unobserve(target);
+      });
+    },{rootMargin:'0px 0px -3%'});
+    $$('main section:not(.front) h2, .showcase-media-card__image, .showcase-photo a, .p-credential, .dkk-role-card, .about-img, .dkk-home-feature__photos').forEach(el=>reveals.observe(el));
+    const years = new IntersectionObserver(entries=>{
+      entries.forEach(entry=>entry.target.classList.toggle('active',entry.isIntersecting));
+    },{rootMargin:'-24% 0px -43%'});
+    $$('.timeline-row').forEach(row=>years.observe(row));
+  }
 })();

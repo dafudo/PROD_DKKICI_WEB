@@ -53,13 +53,13 @@
     const card = document.createElement('a');
     card.className = 'publication-tile' + (p.spotlight ? ' publication-tile--spotlight' : '');
     card.href = detailPath(p);
-    card.setAttribute('aria-label', tr.open + ': ' + titleOf(p));
+    card.setAttribute('aria-haspopup','dialog');
     card.style.setProperty('--tile-index', String(Math.min(i,11)));
     const frame=document.createElement('div');
     frame.className='publication-tile__frame';
     const img=document.createElement('img');
     img.loading='lazy'; img.decoding='async'; img.src=root + p.cover;
-    img.alt=titleOf(p) + (lang === 'pl' ? ' — okładka publikacji' : ' — cover'); img.width=660;img.height=880;
+    img.alt=''; img.width=660;img.height=880;
     const symbol=document.createElement('span');symbol.className='publication-tile__arrow';symbol.textContent='↗';symbol.setAttribute('aria-hidden','true');
     frame.append(img,symbol);
     const meta=document.createElement('div');meta.className='publication-tile__meta';

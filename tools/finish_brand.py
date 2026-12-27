@@ -9,6 +9,7 @@ from pathlib import Path
 from html import escape
 import re
 import hashlib
+from editorial import layout
 import json
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -169,13 +170,14 @@ def main():
         source=re.sub(r'<meta name="color-scheme"[^>]*>',
                       '<meta name="color-scheme" content="dark"><meta name="theme-color" content="#09080e">', source)
         source=re.sub(r'<link rel="preconnect" href="https://fonts[.][^>]*>', '', source)
+        source=layout(source,rel,lang,pre)
         # Version each shared stylesheet so a new palette is never mixed with cached styles.
         def version_style(match):
             asset=ROOT/match.group(2)
             version=hashlib.sha256(asset.read_bytes()).hexdigest()[:12]
             return match.group(1)+'?v='+version+'"'
         source=re.sub(r'(href="(?:[.][.]/)*(css/[a-z-]+[.]css))(?:[?][^"]*)?"', version_style, source)
-        source=re.sub(r'(src="(?:[.][.]/)*(js/showcase[.]js))(?:[?][^"]*)?"', version_style, source)
+        source=re.sub(r'(src="(?:[.][.]/)*(js/(?:main|showcase)[.]js))(?:[?][^"]*)?"', version_style, source)
         path.write_text(source,'utf-8')
     print('Finished',len(pages),'pages with corrected branding, biography and layout labels')
 

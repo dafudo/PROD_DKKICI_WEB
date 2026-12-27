@@ -155,7 +155,7 @@ def update_catalogue(src,lang,pre):
         srcimg=h(pre+p['cover'],quote=True)
         path=pre+('works/' if lang=='en' else 'pl/publikacje/')+p['slug']+'/'
         kind={'article':('Article','Artykuł'),'research':('Research paper','Opracowanie badawcze'),'working_paper':('Working paper','Opracowanie robocze'),'book':('Book','Książka')}.get(p['kind'],('Publication','Publikacja'))[lang=='pl']
-        tiles.append('<a class="publication-tile'+(' publication-tile--spotlight' if p.get('spotlight') else '')+'" style="--tile-index:'+str(min(i,11))+'" href="'+h(path,quote=True)+'" aria-label="'+full+'"><div class="publication-tile__frame"><img src="'+srcimg+'" loading="lazy" decoding="async" width="660" height="880" alt="'+full+' — '+('okładka publikacji' if lang=='pl' else 'cover')+'"><span class="publication-tile__arrow" aria-hidden="true">↗</span></div><div class="publication-tile__meta">'+h(kind)+' / '+h(p['year'])+'</div><h3>'+title+'</h3><p>'+h(p['subtitle'][lang])+'</p></a>')
+        tiles.append('<a class="publication-tile'+(' publication-tile--spotlight' if p.get('spotlight') else '')+'" style="--tile-index:'+str(min(i,11))+'" href="'+h(path,quote=True)+'"><div class="publication-tile__frame"><img src="'+srcimg+'" loading="lazy" decoding="async" width="660" height="880" alt="'+full+' — '+('okładka publikacji' if lang=='pl' else 'cover')+'"><span class="publication-tile__arrow" aria-hidden="true">↗</span></div><div class="publication-tile__meta">'+h(kind)+' / '+h(p['year'])+'</div><h3>'+title+'</h3><p>'+h(p['subtitle'][lang])+'</p></a>')
     start=src.find('<div class="pub-grid" data-publications-grid>')
     end=src.find('</div><p class="pub-empty"',start)
     if start<0 or end<0:raise RuntimeError('Publication listing missing from '+lang)
@@ -196,7 +196,7 @@ def update_catalogue(src,lang,pre):
                 slides.append(
                     '<div class="pub-highlight__slide'+(' is-active' if i==0 else '')+
                     '" data-featured-slide'+(' hidden' if i>0 else '')+'>'
-                    '<a class="pub-highlight__item" href="'+href+'" aria-label="'+name+'">'
+                    '<a class="pub-highlight__item" href="'+href+'">'
                     '<span class="pub-highlight__visual"><img src="'+image+'" alt="'+alt+'" loading="lazy" decoding="async"></span>'
                     '<span class="pub-highlight__copy"><span class="pub-highlight__meta">'+meta+'</span>'
                     '<span class="pub-highlight__title">'+name+'</span>'
@@ -206,7 +206,7 @@ def update_catalogue(src,lang,pre):
                 )
             if total>6:
                 all_cards.append(
-                    '<a class="pub-featured-dialog__item" href="'+href+'" aria-label="'+name+'">'
+                    '<a class="pub-featured-dialog__item" href="'+href+'">'
                     '<span class="pub-featured-dialog__visual"><img src="'+image+'" alt="'+alt+'" loading="lazy" decoding="async"></span>'
                     '<span class="pub-featured-dialog__meta">'+meta+'</span>'
                     '<span class="pub-featured-dialog__title">'+name+'</span>'
@@ -322,8 +322,21 @@ def jsonld_for(path,lang):
                 "url":BASE+('works/' if lang=='en' else 'pl/publikacje/')+slug+'/',
                 **({"identifier":"https://doi.org/"+item['doi']} if item.get('doi') and item.get('doiStatus','active') in ('active','author-provided') else {}),
                 "sameAs":[x['url'] for x in item['links'] if x.get('scope')=='record']}
-    return {"@context":"https://schema.org","@type":"ImageGallery" if "galer" in selfurl or "gallery" in selfurl else "WebPage",
-            "url":selfurl,"inLanguage":lang,"about":{"@type":"Person","@id":BASE+"#person","name":me,"url":BASE}}
+    page={"@context":"https://schema.org","@type":"CollectionPage","url":selfurl,"inLanguage":lang,
+          "about":{"@type":"Person","@id":BASE+"#person","name":me,"url":BASE}}
+    if path.parent.name in ('gallery','galeria'):
+        page['@type']='ImageGallery'
+        photos=json.loads((ROOT/'data/gallery.json').read_text('utf-8'))
+        page['image']=[{'@type':'ImageObject','contentUrl':BASE+f['image'],'caption':f['title'][lang],
+                        'width':f['width'],'height':f['height']} for f in photos]
+    elif path.parent.name=='media':
+        media=json.loads((ROOT/'data/media.json').read_text('utf-8'))
+        page['mainEntity']={'@type':'ItemList','itemListElement':[
+            {'@type':'ListItem','position':n,'name':entry['title'][lang],'url':entry['url']}
+            for n,entry in enumerate(sorted(media,key=lambda m:m['date'],reverse=True),1)]}
+    elif path.parent.name in ('leadership','organizacje'):
+        page['about']['affiliation']=[{'@type':'Organization','name':org['name'],'url':org['url']} for org in ROLES]
+    return page
 
 def repair_metadata(src,path,lang):
     name=PROFILE[lang]['name'];s=src

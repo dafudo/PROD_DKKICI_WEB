@@ -99,7 +99,7 @@ def card(pub,lang,prefix,archive=False):
     t=I[lang]; label=e(pub.get('titleShort',pub['title']).get(lang,pub['title'][lang])); desc=e(pub['subtitle'][lang]); img=e(prefix+pub['cover']); url=e(prefix+href_for(pub,lang)); y=e(pub['year']); categ=e(pub['category']); search=e(' '.join([pub['title']['en'],pub['title']['pl'],pub['subtitle']['en'],pub['subtitle']['pl'],pub['description'][lang]]))
     attr = f' data-work-card data-category="{categ}" data-search="{search}"' if archive else ''
     status = ''  # Only verified published work is shown in the public collection.
-    return f'''<a class="work-card reveal" href="{url}"{attr} aria-label="{label}"><div class="work-image"><img src="{img}" alt="{label} — {('kompozycja redakcyjna' if lang=='pl' else 'editorial website artwork') if pub.get('coverSource') == 'editorial' else ('okładka publikacji' if lang=='pl' else 'publication cover')}" loading="lazy" width="660" height="880"><span class="work-image-arrow" aria-hidden="true">↗</span></div><div class="work-meta"><span>{e(t['categoryLabels'][pub['category']])}</span><span>—</span><span>{y}</span>{status}</div><h3>{label}</h3><p class="work-sub">{desc}</p></a>'''
+    return f'''<a class="work-card reveal" href="{url}"{attr}><div class="work-image"><img src="{img}" alt="{label} — {('kompozycja redakcyjna' if lang=='pl' else 'editorial website artwork') if pub.get('coverSource') == 'editorial' else ('okładka publikacji' if lang=='pl' else 'publication cover')}" loading="lazy" width="660" height="880"><span class="work-image-arrow" aria-hidden="true">↗</span></div><div class="work-meta"><span>{e(t['categoryLabels'][pub['category']])}</span><span>—</span><span>{y}</span>{status}</div><h3>{label}</h3><p class="work-sub">{desc}</p></a>'''
 
 def header(lang,prefix,detail=False):
     t=I[lang]; root=prefix; home=prefix+('pl/index.html' if lang=='pl' else 'index.html'); rootpl=prefix+'pl/index.html'
@@ -206,6 +206,11 @@ for p in P:
         path.parent.mkdir(parents=True,exist_ok=True)
         prefix='../../../' if lang=='pl' else '../../'
         path.write_text(detail_page(p,lang,prefix),encoding='utf-8')
-(ROOT/'404.html').write_text('''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>404 — DKK.</title><style>body{font-family:Georgia,serif;background:#202624;color:#f3f0e9;display:grid;place-items:center;min-height:100vh;text-align:center}h1{font-size:6rem;font-weight:normal;margin:0}a{color:#c2a57c}</style><main><h1>404.</h1><p>This page could not be found.</p><a href="./index.html">Return to the archive →</a></main></html>''',encoding='utf-8')
+(ROOT/'404.html').write_text('''<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>404 — Dawid Karol Kolodziej</title><link rel="stylesheet" href="/css/style.css"><link rel="stylesheet" href="/css/editorial.css"></head>
+<body id="top"><main id="main" class="preview-page container"><a class="brand-mark" href="/">DKK.</a><p class="folio">404</p>
+<h1>Page <em>not found</em></h1><p lang="pl">Nie znaleziono strony.</p><a class="pen" href="/">Home ↗</a>
+<a class="pen" lang="pl" href="/pl/">Strona główna ↗</a></main></body></html>''',encoding='utf-8')
 (ROOT/'.nojekyll').write_text('',encoding='utf-8')
 print(f'Built homepage (EN + PL) and {len(P)*2} publication pages. No external dependencies.')

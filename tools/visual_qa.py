@@ -10,6 +10,8 @@ out=root/'qa/screens'
 out.mkdir(parents=True,exist_ok=True)
 base=f"http://127.0.0.1:8000/{root.name}/"
 urls=['','pl/','profile/','pl/profil/','leadership/','pl/organizacje/','media/','pl/media/','gallery/','pl/galeria/','publications/','pl/publikacje/']
+urls += [path.relative_to(root).parent.as_posix()+'/' for directory in ('works','pl/publikacje')
+         for path in sorted((root/directory).glob('*/index.html'))]
 with sync_playwright() as p:
  browser=p.chromium.launch(headless=True,args=['--no-sandbox'])
  failures=[]
@@ -46,9 +48,15 @@ with sync_playwright() as p:
       document.querySelector('.dkk-consent__decline')?.click();
     }""")
     page.wait_for_timeout(550)
-   if name in ('','pl/','profile/','pl/profil/','media/','gallery/','leadership/'):
-    filename=(name.strip('/').replace('/','-') or 'home')
-    page.screenshot(path=str(out/(mode+'-'+filename+'.jpg')),type='jpeg',quality=70)
+   filename=name.strip('/').replace('/','-') or 'home'
+   page.evaluate('''async () => {
+     await document.fonts.ready;
+     await Promise.all(Array.from(document.images, img=>{
+       img.loading="eager";
+       return img.decode().catch(()=>{});
+     }));
+   }''')
+   page.screenshot(path=str(out/(mode+'-'+filename+'.jpg')),type='jpeg',quality=82,full_page=True,animations='disabled')
    print(mode,name,result.status if result else 'none','overflow=',overflow)
   if mode=='mobile':
    page.goto(base+'gallery/',wait_until='domcontentloaded')
