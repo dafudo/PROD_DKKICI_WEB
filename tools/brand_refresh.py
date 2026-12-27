@@ -84,7 +84,7 @@ def profile_page(lang):
 <div class="mobile-panel" id="mobile-nav" aria-hidden="true"><div class="container"><p class="eyebrow">MENU</p><nav aria-label="Mobile navigation">'''+navigation+'''</nav></div></div>
 <main id="main">
 <section class="p-hero"><div class="container p-hero__grid"><div><p class="eyebrow p-gold">'''+h(t['eyebrow'])+'''</p><h1>'''+h(d['name'])+'''</h1><p class="p-hero__subtitle">'''+h(d['subtitle'])+'''</p><p class="p-hero__intro">'''+h(d['intro'])+'''</p><div class="p-hero__actions"><a href="'''+prefix+t['publications']+'''">'''+h(d['ctaBooks'])+''' ↗</a><a href="#credentials">'''+h(t['background'])+''' ↓</a></div></div>
-<div class="p-hero__photo"><img src="'''+prefix+'''assets/portraits/hero.webp" width="900" height="1120" alt="'''+h(d['name'],quote=True)+''' — portrait" fetchpriority="high"><span>DKK / QUEENSLAND · AUSTRALIA</span></div></div></section>
+<div class="p-hero__photo"><img src="'''+prefix+'''assets/portraits/dawid-square.webp" width="1200" height="1200" alt="'''+h(d['name'],quote=True)+''' — portrait" fetchpriority="high"><span>DKK / QUEENSLAND · AUSTRALIA</span></div></div></section>
 <section class="p-strip"><div class="container p-strip__inner"><span>'''+h(t['early'])+'''</span><span>'''+h(t['period'])+'''</span><span>PACFA / CLINICAL REGISTRANT</span></div></section>
 <section class="p-section p-section--paper" id="background"><div class="container p-two"><div><p class="eyebrow p-caps">01 / '''+h(t['background'])+'''</p><h2>'''+h(t['story'])+'''</h2></div><div class="p-prose">'''+bio+'''</div></div></section>
 <section class="p-section" id="credentials"><div class="container"><div class="p-heading"><p class="eyebrow p-caps">02 / '''+h(t['qualificationsTitle'] if 'qualificationsTitle' in t else d['qualificationsTitle'])+'''</p><h2>'''+h(d['qualificationsTitle'])+'''</h2></div><div class="p-card-grid">'''+block_list(d['qualifications'])+'''</div><div class="p-heading p-heading--second"><h2>'''+h(d['registrationsTitle'])+'''</h2></div><div class="p-card-grid">'''+block_list(d['registrations'])+'''</div><div class="p-heading p-heading--second"><h2>'''+h(d['additionalTitle'])+'''</h2></div><div class="p-card-grid">'''+block_list(d['additional'])+'''</div></div></section>
@@ -113,7 +113,7 @@ def add_proof_bar(src,lang,pre):
     # Precise, concise hero description; the evidence bar supplies professional qualifications.
     target=re.search(r'(<div class="hero-intro reveal"><p>)(.*?)(</p>)',src,re.S)
     if target:
-        text=('I work with young people and families as a Senior Mental Health Clinician at headspace Mackay in Queensland. I also offer online consultations and write about mental health and education.' if not pl else 'Jestem psychoterapeutą. W headspace Mackay w Australii pracuję z młodzieżą i rodzinami jako Senior Mental Health Clinician. Prowadzę też konsultacje online i piszę o zdrowiu psychicznym i edukacji.')
+        text=('I work with young people and families as a Senior Mental Health Clinician at headspace Mackay. I also offer online consultations.' if not pl else 'W headspace Mackay pracuję z młodzieżą i rodzinami jako Senior Mental Health Clinician. Prowadzę również konsultacje online.')
         src=src[:target.start(2)]+h(text)+src[target.end(2):]
     # The main heading stays the person's name, but add an explicit professional description to assist scanning.
     return src
@@ -292,7 +292,7 @@ def jsonld_for(path,lang):
     me=PROFILE[lang]['name'];selfurl=BASE+path.as_posix().removesuffix('index.html')
     person={"@type":"Person","@id":BASE+"#person","name":me,
             "alternateName":PROFILE["pl" if lang=="en" else "en"]["name"],
-            "url":BASE,"image":BASE+"assets/portraits/hero.webp",
+            "url":BASE,"image":BASE+"assets/portraits/dawid-square.webp",
             "givenName":"Dawid Karol","familyName":me.split()[-1],
             "identifier":{"@type":"PropertyValue","propertyID":"ORCID","value":SITE["orcid"].split("/")[-1]},
             "worksFor":{"@type":"Organization","name":"headspace Mackay","parentOrganization":{"@type":"Organization","name":"North and West Remote Health"}},

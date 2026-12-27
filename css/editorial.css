@@ -37,14 +37,14 @@
 #top .front{padding-block:clamp(30px,3vw,64px) clamp(52px,6vw,110px)}
 #top .mast-line{display:flex;justify-content:space-between;color:var(--muted);align-items:center}
 .mast-line span:first-child{color:var(--rose)}
-#top #hero-title{font:390 min(10.13vw,170px)/.99 var(--display);letter-spacing:-.071em;white-space:nowrap;display:flex;justify-content:center;gap:.2em;margin:.26em 0 .06em;position:relative;z-index:1}
+#top #hero-title{font:390 min(9.35vw,157px)/1.06 var(--display);letter-spacing:-.071em;white-space:nowrap;display:flex;justify-content:center;gap:.2em;margin:.36em 0 .21em;position:relative;z-index:1}
 #hero-title em{letter-spacing:-.065em}
-.front-grid{display:grid;grid-template-columns:1fr 42% 1fr;gap:5%;align-items:start}
+.front-grid{display:grid;grid-template-columns:1fr 35% 1fr;gap:7%;align-items:start}
 .front-intro{padding-top:clamp(28px,4vw,68px)}
-.front-intro p{font:420 clamp(1.1rem,1.52vw,1.7rem)/1.48 var(--font);letter-spacing:-.028em;margin:0 0 1.8em;text-wrap:pretty}
+.front-intro p{font:420 clamp(1.07rem,1.34vw,1.47rem)/1.69 var(--font);letter-spacing:-.008em;margin:0 0 1.8em;text-wrap:pretty}
 #top .portrait,.opening-shot{margin:0;overflow:hidden;position:relative;background:var(--panel)}
-.portrait{aspect-ratio:1.08}
-.portrait img,.opening-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 29%;filter:grayscale(1) contrast(1.04)}
+.portrait{aspect-ratio:1}
+.portrait img,.opening-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 29%;filter:none}
 .portrait picture{display:block;height:100%}
 #top .front .p-home-evidence{background:none;border:0;padding:clamp(28px,4vw,68px) 0 0}
 #top .p-home-evidence__inner{display:flex;align-items:stretch;flex-direction:column;gap:0;padding:0;margin-top:18px}
@@ -54,13 +54,13 @@
 #top .p-home-evidence__inner span a{color:var(--muted)}
 #top .p-home-evidence__inner a:hover{color:var(--iris)}
 #top :is(.chapter,.about-section,.dkk-home-feature,.p-section,.showcase-section,.pub-section,.gp-section,#contact,.detail-other){padding-block:var(--space);background:var(--paper);color:var(--ink);border-top:1px solid var(--line)}
-#top :is(.chapter-title,.about-copy h2,.dkk-home-feature__text h2,.p-section h2,.showcase-section h2,.pub-section h2,.gp-section h2,.detail-other h2,#contact h2){font:410 var(--title)/1.02 var(--display);letter-spacing:-.052em;margin:0;text-transform:none}
+#top :is(.chapter-title,.about-copy h2,.dkk-home-feature__text h2,.p-section h2,.showcase-section h2,.pub-section h2,.gp-section h2,.detail-other h2){font:410 var(--title)/1.02 var(--display);letter-spacing:-.052em;margin:0;text-transform:none}
 #top .section-topline{border:none;margin:0 0 36px;padding:0}
 #top .chapter-header{display:grid;grid-template-columns:1.3fr 1fr;gap:10%;align-items:end;margin-bottom:64px}
 #top .chapter-note{font:400 1.14rem/1.65 var(--font);max-width:38ch;margin:0}
 #top .about-grid{display:grid;grid-template-columns:46% 46%;gap:8%;align-items:start}
 #top .about-visual{margin:0;align-self:start;position:sticky;top:130px;width:100%}
-#top .about-img{width:100%;height:auto;aspect-ratio:1/1.08;object-fit:cover;object-position:24% center;border-radius:0;filter:grayscale(1)}
+#top .about-img{width:100%;height:auto;aspect-ratio:1/1.08;object-fit:cover;object-position:24% center;border-radius:0;filter:none}
 #top .about-caption{position:static;display:flex;justify-content:space-between;background:none;color:var(--muted);border:0;padding:14px 0;transform:none;letter-spacing:.08em;font:500 .7rem var(--font);width:100%}
 #top .about-copy{padding:0}
 #top .about-copy h2,#top .dkk-home-feature__text h2{margin:.5em 0 .4em}
@@ -100,14 +100,14 @@
 #top :is(.dkk-role-card,.p-role,.p-credential,.showcase-leader) p{font:400 1.04rem/1.65 var(--font);color:var(--muted);margin:0}
 #top :is(.dkk-role-card,.p-role)>span{font:550 .78rem/1.55 var(--font);letter-spacing:.06em;color:var(--rose);text-transform:uppercase}
 #top #contact .container{display:grid;grid-template-columns:50% 40%;gap:10%;align-items:start}
-#top #contact h2{font-size:clamp(4rem,8vw,10rem);font-style:italic}
+#top #contact h2{font:410 var(--title)/1.02 var(--display);letter-spacing:-.052em;margin:0;font-size:clamp(4rem,8vw,10rem);font-style:italic}
 #contact p{font-size:1.15rem;margin:0 0 14px;color:var(--muted)}
 #top #contact .pen{font:440 clamp(1.8rem,3.1vw,4rem)/1.2 var(--display);letter-spacing:-.04em}
 
 /* Portrait and professional record */
 #top #hero-title{letter-spacing:-.05em}
 #top #hero-title em{letter-spacing:-.052em}
-.portrait img{object-position:50% 14%}
+.portrait img{object-position:center}
 #top .p-hero,#top .pub-hero,#top .showcase-hero,#top:has([data-gallery-list]) .showcase-hero{padding:clamp(52px,6vw,110px) 0;min-height:0;background:var(--paper);border:0}
 #top :is(.p-hero,.showcase-hero,.pub-hero):before,#top .p-hero:after{display:none}
 #top .p-hero__grid{display:grid;grid-template-columns:36% 56%;gap:8%;align-items:center}
@@ -154,7 +154,7 @@
 #top .showcase-year{border:0;border-top:1px solid var(--line);background:none;padding:26px 0}
 #top .showcase-year strong{font:380 clamp(2.35rem,4.2vw,5rem)/1 var(--display);letter-spacing:-.06em;color:var(--rose)}
 #top .showcase-showcase{background:var(--panel);gap:4%}
-#top .showcase-showcase img{object-fit:cover;filter:grayscale(1)}
+#top .showcase-showcase img{object-fit:cover;filter:none}
 #top .showcase-showcase h2{font-size:clamp(2rem,4vw,4.5rem)}
 #top .p-mini-cta{background:var(--panel);padding-block:36px}
 #top .p-mini-cta .container{padding-block:0;border:none;background:none}
@@ -289,7 +289,7 @@
 }
 @media(max-width:1100px){
  #top .front-grid{grid-template-columns:1fr 39% 1fr;gap:4%}
- #top .portrait{aspect-ratio:.85}
+ #top .portrait{aspect-ratio:1}
  #top .front-intro,#top .front .p-home-evidence{padding-top:14px}
  #top .p-home-evidence__inner>*{padding:10px 0}
  #top .nav-links{gap:18px}
@@ -318,7 +318,7 @@
  #top .front-grid{grid-template-columns:49% 45%;gap:0 6%}
  #top .front-intro{grid-column:2;padding:0}
  #top .front-intro p{margin-bottom:18px;font-size:clamp(1rem,2.45vw,1.28rem)}
- #top .portrait{grid-row:1;grid-column:1;aspect-ratio:1.05}
+ #top .portrait{grid-row:1;grid-column:1;aspect-ratio:1}
  #top .front .p-home-evidence{grid-column:1/-1;padding-top:36px}
  #top .p-home-evidence__inner{display:grid;grid-template-columns:repeat(2,1fr);gap:0 24px}
  #top .p-home-evidence__inner>*{align-content:center;padding:16px 0}
@@ -358,31 +358,31 @@
  #top .end-grid{grid-template-columns:1fr 1fr 1fr;gap:20px}
 }
 @media(max-width:660px){
- :root{--measure:89vw;--space:56px;--headline:clamp(2.9rem,12.7vw,5rem);--title:clamp(2.5rem,10.6vw,4rem)}
+ :root{--measure:87vw;--space:78px;--headline:clamp(2.9rem,12.7vw,5rem);--title:clamp(2.5rem,10.6vw,4rem)}
  #top .nav-right{gap:18px}
  #top .nav-right .direct,#top .nav-right .locale-link{font-size:.83rem}
- #top .front{padding:26px 0 30px}
- #top .mast-line{font-size:.62rem;letter-spacing:.1em}
+ #top .front{padding:44px 0 64px}
+ #top .mast-line{font-size:.64rem;letter-spacing:.13em;justify-content:center;text-align:center}
  .mast-line span+span{display:none}
- #top #hero-title{display:block;text-align:left;font-size:17.2vw;line-height:.91;margin:26px 0 14px}
- #top #hero-title em{display:block;text-align:right;font-size:1.12em}
+ #top #hero-title{display:block;text-align:center;font-size:clamp(2.7rem,14.25vw,5.25rem);line-height:1.05;margin:26px 0 32px}
+ #top #hero-title em{display:block;text-align:center;font-size:1.13em;line-height:1.08}
  #top .front-grid{display:flex;flex-direction:column;gap:0}
- #top .portrait{width:100%;order:-1;aspect-ratio:1.12}
- #top .front-intro{padding-top:24px}
- #top .front-intro p{font:410 clamp(1.08rem,4.56vw,1.45rem)/1.46 var(--font);margin-bottom:10px}
- #top .front-intro:before{content:"Mackay, Queensland · Australia";display:block;margin-bottom:12px;color:var(--iris);letter-spacing:.12em;font-size:.65rem;font-weight:600;text-transform:uppercase}
- #top .p-home-evidence{width:100%}
- #top .p-home-evidence__inner{gap:0 14px}
+ #top .portrait{width:min(83%,360px);order:-1;aspect-ratio:1;align-self:center}
+ #top .front-intro{padding-top:38px;max-width:42ch;align-self:center}
+ #top .front-intro p{font:400 clamp(1rem,4.35vw,1.22rem)/1.7 var(--font);margin-bottom:22px}
+ #top .front-intro:before{content:"Mackay, Queensland · Australia";display:block;margin-bottom:18px;color:var(--iris);letter-spacing:.12em;font-size:.65rem;font-weight:600;text-transform:uppercase}
+ #top .front .p-home-evidence{width:100%;padding-top:64px}
+ #top .p-home-evidence__inner{gap:0 22px}
  #top .p-home-evidence__inner strong{font-size:1.24rem}
- #top .p-home-evidence__inner>*{font-size:.81rem!important}
+ #top .p-home-evidence__inner>*{padding:21px 0;font-size:.83rem!important}
  #top :is(.about-grid,.chapter-header,.dkk-home-feature__grid,.journey-grid,#gallery-highlight .dkk-home-feature__grid,#contact .container,.p-hero__grid,.p-two,.p-contact,.showcase-hero .container:has(.opening-shot),.pub-hero__inner){display:flex;flex-direction:column;align-items:stretch;gap:28px}
  #top .section-topline{margin-bottom:25px}
  #top .section-index{display:none}
  #top .about-visual,#top .journey-grid>div:first-child,#top #background .p-two>div:first-child{position:static}
  #top .about-img{aspect-ratio:1.52;object-position:37% center}
- #top .about-copy h2,#top .dkk-home-feature__text h2{margin:20px 0}
+ #top .about-copy h2,#top .dkk-home-feature__text h2{margin:24px 0 28px;line-height:1.09;letter-spacing:-.035em}
  #top :is(.about-copy p:not(.eyebrow),.dkk-home-feature__text p:not(.eyebrow),.chapter-note,.p-prose p,.p-credential p,.showcase-leader p){font-size:1rem;line-height:1.65}
- #top .about-copy p.lead{font-size:1.55rem;line-height:1.25}
+ #top #about .about-copy p.lead{font:425 clamp(1.24rem,5.4vw,1.65rem)/1.5 var(--display);margin-bottom:32px;letter-spacing:-.008em}
  #top .chapter-header{margin-bottom:27px;gap:16px}
  #top .featured-grid,#top .detail-other .featured-grid{grid-template-columns:1fr;gap:0}
  #top .featured-grid .work-card,#top .detail-other .work-card{display:grid;grid-template-columns:26% 1fr;gap:7px 6%;padding:24px 0;border-top:1px solid var(--line);align-items:start}
@@ -410,7 +410,7 @@
  #top .footer-bottom{margin-top:30px;gap:10px;flex-direction:row;font-size:.74rem;justify-content:space-between}
  #top .footer-bottom a,#top .end-links a,#top .footer-nav a{font-size:.88rem}
  #top :is(.p-hero,.pub-hero,.showcase-hero),#top:has([data-gallery-list]) .showcase-hero{padding:36px 0}
- #top .p-hero__photo{order:0;aspect-ratio:1.13;width:100%}
+ #top .p-hero__photo{order:0;aspect-ratio:1;width:min(86%,360px);align-self:center}
  #top .p-hero__photo img{object-position:50% 14%}
  #top .p-hero__subtitle{font-size:1.19rem}
  #top .p-section h2{font-size:clamp(2rem,9vw,3.55rem)}
@@ -487,7 +487,7 @@
 #top .dkk-consent{border-radius:0;background:var(--panel);color:var(--ink)}
 #top .dkk-consent button{border-radius:0;min-height:44px}
 @media(max-width:660px){
- #top .about-visual{margin:0}
+ #top .about-visual{margin:0 0 16px}
  #top .p-hero__actions{margin-top:18px}
  #top .showcase-hero .container:has(.opening-shot){row-gap:0}
  #top .showcase-section__header h2{margin-top:16px}
@@ -515,7 +515,7 @@
  #top .pub-stack:hover .pub-stack__book:first-child{transform:rotate(-14deg) translateX(18%)}
  #top .pub-stack:hover .pub-stack__book:last-child{transform:rotate(14deg) translateX(-18%)}
  @supports(animation-timeline:view()){
-  #top .portrait img,#top .opening-shot img{animation:paper-shift linear both;animation-timeline:view();animation-range:entry 5% exit 100%}
+  #top .opening-shot img{animation:paper-shift linear both;animation-timeline:view();animation-range:entry 5% exit 100%}
  }
 }
 @media(prefers-reduced-motion:reduce){
@@ -560,9 +560,42 @@
  #top .showcase-hero .opening-shot{margin:12px 0 0}
  #top .showcase-section__header{gap:8px}
  #top .showcase-section__header h2{margin-top:14px}
- #top .p-hero__photo{max-height:61svh}
+ #top .p-hero__photo{max-height:none}
 }
 #top:not(.menu-open):not(.modal-open){overflow-x:clip}
 #top .p-home-evidence__inner>a{display:flex;align-items:center}
 #top .footer-brand:after{display:none}
 #top .nav-right .direct{margin:0;background:none}
+
+/* Keep captions, display headings and reading text on separate baselines. */
+#top .p-hero__photo{aspect-ratio:1}
+#top .p-hero__photo img{object-position:center}
+#top .about-copy .eyebrow,#top .dkk-home-feature__text .eyebrow{margin:0}
+#top .p-section .p-heading>h2,#top .p-two h2,#top .p-contact h2{margin:24px 0 32px}
+#top .pub-highlight__heading h2,#top .pub-section__top h2{margin-top:22px}
+#top .detail-title{line-height:1.12;letter-spacing:-.035em}
+#top .timeline-row h3{line-height:1.25;margin-bottom:14px}
+@media(max-width:660px){
+ #top .p-hero,#top .pub-hero,#top .showcase-hero,#top:has([data-gallery-list]) .showcase-hero{padding-block:54px}
+ #top :is(.p-hero,.pub-hero,.showcase-hero) h1,#top:has([data-gallery-list]) .showcase-hero h1{margin:26px 0 28px;line-height:1.08}
+ #top .p-hero__subtitle{line-height:1.55;font-size:1.08rem}
+ #top .p-hero__actions{margin:27px 0 10px}
+ #top .about-copy p:not(.eyebrow),#top .dkk-home-feature__text p:not(.eyebrow),#top .chapter-note,#top .p-prose p:not(:first-child){line-height:1.8;margin-bottom:24px}
+ #top .chapter-header{gap:24px}
+ #top .section-topline{margin-bottom:28px}
+ #top .showcase-media-card__copy h3{margin:20px 0}
+ #top .showcase-section__header h2{margin:24px 0 12px}
+ #top .showcase-media-card{margin-bottom:60px}
+ #top .showcase-photo figcaption{padding-top:20px}
+ #top .showcase-photo-grid[data-gallery-list]{row-gap:44px}
+ #top .publication-tile,#top .featured-grid .work-card{padding-block:32px;row-gap:12px}
+ #top .pub-highlight__heading{margin-bottom:34px}
+ #top .detail-copy>.eyebrow{line-height:1.8}
+ #top .detail-summary{line-height:1.8}
+ #top .timeline-row{padding-block:32px}
+ #top :is(.p-role,.p-credential,.dkk-role-card,.showcase-leader){gap:22px;padding:35px 0}
+ #top .p-credential h3,#top .p-role h3{line-height:1.2}
+ #top .front-grid{gap:0}
+ #top .site-nav:not(:focus-within){transition:transform .32s var(--ease)}
+ #top:not(.menu-open) .site-nav.reading:not(:focus-within){transform:translateY(-100%)}
+}

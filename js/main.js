@@ -5,7 +5,16 @@
   const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
   $$('img[data-fallback]').forEach(img => img.addEventListener('error',()=> { if(img.src !== new URL(img.dataset.fallback,window.location.href).href) img.src=img.dataset.fallback; }));
   const nav = $('.site-nav');
-  const updateNav = () => nav?.classList.toggle('is-scrolled', window.scrollY > 45);
+  // Give a narrow reading viewport its full height. Restore the menu on upward scroll.
+  let anchor = 0;
+  const updateNav = () => {
+    const y = Math.max(0,window.scrollY);
+    nav?.classList.toggle('is-scrolled', y > 45);
+    if (Math.abs(y-anchor) > 10 || y < 70) {
+      nav?.classList.toggle('reading',y > 70 && y > anchor);
+      anchor = y;
+    }
+  };
   updateNav();
   window.addEventListener('scroll', updateNav, { passive: true });
 

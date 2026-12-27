@@ -30,7 +30,7 @@ def front(source, pl, pre, name):
     <h1 id="hero-title"><span>Dawid Karol</span> <em>{title}</em></h1>
     <div class="front-grid">
     <div class="front-intro"><p>{bio}</p><a class="pen" href="#about">{'O mnie' if pl else 'About me'} <span>↓</span></a></div>
-    <figure class="portrait"><picture><source type="image/webp" srcset="{pre}assets/portraits/hero.webp"><img src="{pre}assets/DawidKolodziej.png" alt="{name}" width="1050" height="1312" fetchpriority="high"></picture></figure>
+    <figure class="portrait"><picture><source type="image/webp" srcset="{pre}assets/portraits/dawid-square.webp"><img src="{pre}assets/DawidKolodziej.png" alt="{name}" width="1200" height="1200" fetchpriority="high"></picture></figure>
     {proof}</div></div></section>'''
     source = once(r'<section class="hero".*?</section>\s*<section class="p-home-evidence".*?</section>',source,lead)
     source = re.sub(r'<div class="modal" data-film-modal.*?(?=<footer)', '', source, flags=re.S)
