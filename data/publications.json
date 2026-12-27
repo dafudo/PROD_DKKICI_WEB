@@ -103,7 +103,7 @@
     "featured": true,
     "spotlight": true,
     "status": "published",
-    "cover": "assets/book_covers/from-media-audience-to-critical-citizen.webp",
+    "cover": "assets/book_covers/from-media-audience-to-critical-citizen-18ebaffd144d.webp",
     "coverSource": "author-provided",
     "doi": "10.5281/zenodo.23513807",
     "doiStatus": "pending",
@@ -181,7 +181,7 @@
     "category": "education",
     "featured": false,
     "status": "published",
-    "cover": "assets/book_covers/from-emotion-recognition-to-social-competence.webp",
+    "cover": "assets/book_covers/from-emotion-recognition-to-social-competence-bc8bcb170ade.webp",
     "coverSource": "author-provided",
     "links": [
       {
@@ -257,7 +257,7 @@
     "category": "psychology",
     "featured": true,
     "status": "published",
-    "cover": "assets/book_covers/from-diagnostic-label-to-case-formulation.webp",
+    "cover": "assets/book_covers/from-diagnostic-label-to-case-formulation-e56654a644dc.webp",
     "coverSource": "author-provided",
     "links": [
       {
@@ -310,7 +310,7 @@
     "category": "education",
     "featured": true,
     "status": "published",
-    "cover": "assets/book_covers/support-needs.webp",
+    "cover": "assets/book_covers/support-needs-7e8efd242020.webp",
     "links": [
       {
         "label": "Apple Books",
@@ -379,7 +379,7 @@
     "category": "psychology",
     "featured": true,
     "status": "published",
-    "cover": "assets/book_covers/from-case-description-to-diagnostic-hypothesis.webp",
+    "cover": "assets/book_covers/from-case-description-to-diagnostic-hypothesis-d74289d0b89f.webp",
     "links": [
       {
         "label": "Apple Books",
@@ -449,7 +449,7 @@
     "category": "psychology",
     "featured": true,
     "status": "published",
-    "cover": "assets/book_covers/family-context-risk-protection.webp",
+    "cover": "assets/book_covers/family-context-risk-protection-d168d82f8d89.webp",
     "links": [
       {
         "label": "Apple Books",
@@ -514,7 +514,7 @@
     "category": "psychology",
     "featured": false,
     "status": "published",
-    "cover": "assets/book_covers/open-assertiveness.webp",
+    "cover": "assets/book_covers/open-assertiveness-0897feb34b98.webp",
     "links": [
       {
         "label": "Apple Books",
@@ -578,7 +578,7 @@
     "category": "education",
     "featured": false,
     "status": "published",
-    "cover": "assets/book_covers/authority-without-authoritarianism.webp",
+    "cover": "assets/book_covers/authority-without-authoritarianism-6b8cd5acb2cc.webp",
     "links": [
       {
         "label": "Apple Books",
