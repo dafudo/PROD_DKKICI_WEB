@@ -215,6 +215,9 @@
 #top .publication-tile p{font-size:1rem;line-height:1.55}
 #top .publication-dialog,#top .pub-featured-dialog{background:var(--panel);border:1px solid var(--line);border-radius:0}
 #top .publication-dialog__visual{background:var(--paper);border-radius:0}
+#top .publication-dialog__visual .eyebrow{display:none}
+#top .publication-dialog h2{clear:both;hyphens:none;text-wrap:balance;overflow-wrap:anywhere;line-height:1.14}
+#top .publication-dialog.is-long-title h2{font-size:clamp(1.45rem,6.8vw,2rem)}
 #top .publication-dialog__visual img{box-shadow:none;border-radius:0}
 #top .pub-store-link,#top .publication-dialog__actions>*{border-radius:0;min-height:44px}
 #top .gp-section{background:var(--panel)}
