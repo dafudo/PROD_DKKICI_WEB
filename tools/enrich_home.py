@@ -57,10 +57,10 @@ def gallery_section(lang,pre):
  return f'''<section class="dkk-home-feature" id="gallery-highlight"><div class="container dkk-home-feature__grid">
 <div class="dkk-home-feature__text"><p class="eyebrow reveal">07 / {'TEACHING & PHOTOGRAPHY' if not pl else 'WYKŁADY I FOTOGRAFIA'}</p>
 <h2 class="reveal">{'The work,<br><em>in pictures.</em>' if not pl else 'Dorobek<br><em>na zdjęciach.</em>'}</h2>
-<p class="reveal">{'Training rooms, lectures, interviews, public events and organisational meetings — a documentary archive rather than stock photography.' if not pl else 'Sale szkoleniowe, wykłady, wywiady, wydarzenia i spotkania organizacyjne — fotograficzne archiwum, nie zdjęcia stockowe.'}</p>
+<p class="reveal">{'A look inside the lecture halls, broadcast studios and community events where I have spoken about mental health.' if not pl else 'Zapraszam za kulisy wykładów, warsztatów i rozmów o zdrowiu psychicznym w radiu i telewizji.'}</p>
 <a class="dkk-home-link reveal" href="{pre+ROUTES[lang]['gallery']}">{'Open the complete gallery' if not pl else 'Otwórz pełną galerię'} ↗</a></div>
-<div class="dkk-home-feature__photos reveal"><img loading="lazy" width="1400" height="1050" src="{pre}assets/gallery/1.webp" alt="Public training session">
-<img loading="lazy" width="1400" height="1050" src="{pre}assets/gallery/21.webp" alt="Presentation at a professional event"></div></div></section>'''
+<div class="dkk-home-feature__photos reveal"><img loading="lazy" width="1400" height="1050" src="{pre}assets/gallery/1.webp" alt="{'Uczestnicy warsztatów' if pl else 'Workshop participants'}">
+<img loading="lazy" width="1400" height="1050" src="{pre}assets/gallery/16.webp" alt="{'Rozmowa w telewizji śniadaniowej' if pl else 'Breakfast television interview'}"></div></div></section>'''
 def about_section(lang,pre):
  pl=lang=='pl'
  a=('I began my first placements in charitable organisations in 2009. From 2013, I developed a professional practice in counselling, psychotherapy and psychosocial support. Today my mental health work is based in Queensland, Australia.',
@@ -68,11 +68,11 @@ def about_section(lang,pre):
     'Pierwsze praktyki w organizacjach charytatywnych rozpocząłem w 2009 roku. Od 2013 roku rozwijałem praktykę zawodową w poradnictwie, psychoterapii i wsparciu psychospołecznym. Obecnie pracuję w sektorze zdrowia psychicznego w Queensland w Australii.',
     'Mam dwa tytuły magistra — z psychologii sądowej i penitencjarnej oraz kierunku związanego z poradnictwem osobistym i zawodowym — a także licencjat z resocjalizacji i profilaktyki społecznej. Posiadam status PACFA Clinical Registrant. Równolegle tworzę projekty i kieruję organizacjami w poradnictwie i edukacji.')
  return f'''<section id="about" class="about-section"><div class="container about-grid">
-<div class="about-visual reveal"><img class="about-img" src="{pre}assets/gallery/12.webp" loading="lazy" width="1400" height="1050" alt="Radio interview with Dawid Karol Kołodziej">
-<div class="about-caption"><span>{'O MNIE / DKK' if pl else 'ABOUT / DKK'}</span><strong>{'PRACTICE & INITIATIVE' if not pl else 'PRAKTYKA I INICJATYWA'}</strong></div></div>
+<div class="about-visual reveal"><img class="about-img" src="{pre}assets/gallery/12.webp" loading="lazy" width="1400" height="1050" alt="{'Wywiad radiowy z Dawidem Karolem Kołodziejem' if pl else 'Radio interview with Dawid Karol Kolodziej'}">
+<div class="about-caption"><span>{'O MNIE / DKK' if pl else 'ABOUT / DKK'}</span><strong>{'IN THE RADIO STUDIO' if not pl else 'W STUDIU RADIOWYM'}</strong></div></div>
 <div class="about-copy"><p class="eyebrow reveal">02 / {'PROFESSIONAL IDENTITY' if not pl else 'PROFIL ZAWODOWY'}</p>
-<h2 class="reveal">{'More than<br><em>one role.</em>' if not pl else 'Więcej niż<br><em>jedna rola.</em>'}</h2>
-<p class="lead reveal">{'Australia-based psychotherapist offering online consultations, mental health clinician, author and organisational leader.' if not pl else 'Australijski psychoterapeuta prowadzący również konsultacje online, specjalista zdrowia psychicznego, autor i lider organizacji.'}</p>
+<h2 class="reveal">{'Clinical work<br><em>and education.</em>' if not pl else 'Praktyka<br><em>i edukacja.</em>'}</h2>
+<p class="lead reveal">{'When I work with a young person, I also want to understand what is happening at home, at school and in their community.' if not pl else 'W pracy z młodym człowiekiem ważne jest dla mnie także to, co dzieje się w jego rodzinie, szkole i najbliższym otoczeniu.'}</p>
 <p class="reveal">{e(a[0])}</p><p class="reveal">{e(a[1])}</p>
 <a class="text-link reveal" href="{pre+ROUTES[lang]['leader']}">{'Organisations and projects' if not pl else 'Organizacje i projekty'} <span class="arrow">↗</span></a></div></div></section>'''
 def timeline_section(lang):

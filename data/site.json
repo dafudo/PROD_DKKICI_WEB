@@ -13,7 +13,7 @@
   "stockPhotoLibrary": "https://images.unsplash.com/photo-1641565187914-363ce21932a3?auto=format&fit=crop&w=1300&q=80",
   "facebook": "https://www.facebook.com/dafudo",
   "orcid": "https://orcid.org/0009-0007-5526-2576",
-  "scholar": "https://scholar.google.com/citations?user=u76jDVcAAAAJ",
+  "scholar": "https://scholar.google.com/citations?user=u76jDVcAAAAJ&hl=pl",
   "zenodo": "https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A%22Kolodziej%2C%20Dawid%20Karol%22&l=list&p=1&s=10&sort=bestmatch",
   "speakerPortrait": "assets/gallery/21.webp",
   "candidPortrait": "assets/gallery/IMG_1534.webp",
@@ -28,5 +28,5 @@
   "googleAnalyticsMeasurementId": "G-HF95H4P9VP",
   "googleSiteVerification": "YeJExauVwWd-4aui3_YEm9MfZnZSFMAdypvRTyiX46I",
   "appleBooksAuthor": "https://books.apple.com/us/author/dawid-karol-ko%C5%82odziej/id1815567168",
-  "googlePlayBooksAuthor": "https://play.google.com/store/search?q=Dawid%20Karol%20Kolodziej&c=books"
+  "googlePlayBooksAuthor": "https://dkk.hqici.com/publications/#google-books"
 }

@@ -21,8 +21,8 @@ PACFA_PROFILE_URL=next((item.get('url','') for item in PROFILE['en']['registrati
 assert PACFA_PROFILE_URL.startswith('https://www.pacfa.org.au/'), 'Missing official PACFA registry link'
 assert any(item.get('url')==PACFA_PROFILE_URL for item in PROFILE['pl']['registrations']), 'PACFA link differs across languages'
 IDENTIFIERS=[
-    ("ORCID", "https://orcid.org/0009-0007-5526-2576"),
-    ("Google Scholar", "https://scholar.google.com/citations?hl=en&user=u76jDVcAAAAJ"),
+    ("ORCID", SITE["orcid"]),
+    ("Google Scholar", SITE["scholar"]),
     ("LinkedIn", "https://www.linkedin.com/in/dafudo/"),
 ]
 LANG={
@@ -31,7 +31,7 @@ LANG={
 }
 
 def js(obj):
-    return json.dumps(obj,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c').replace('>',r'\u003e')
+    return json.dumps(obj,ensure_ascii=True,separators=(',',':')).replace('<',r'\u003c').replace('>',r'\u003e')
 
 def relative(path):
     return '../'*len(path.parent.parts) if path.parent!=Path('.') else ''
@@ -113,7 +113,7 @@ def add_proof_bar(src,lang,pre):
     # Precise, concise hero description; the evidence bar supplies professional qualifications.
     target=re.search(r'(<div class="hero-intro reveal"><p>)(.*?)(</p>)',src,re.S)
     if target:
-        text=('Australia-based psychotherapist and mental health clinician offering online consultations. Author and organisational leader working across practice, education and publishing.' if not pl else 'Australijski psychoterapeuta praktykujący również online, specjalista zdrowia psychicznego, autor i lider organizacji. Działam na styku praktyki, edukacji i publikacji.')
+        text=('I work with young people and families as a Senior Mental Health Clinician at headspace Mackay in Queensland. I also offer online consultations and write about mental health and education.' if not pl else 'Jestem psychoterapeutą. W headspace Mackay w Australii pracuję z młodzieżą i rodzinami jako Senior Mental Health Clinician. Prowadzę też konsultacje online i piszę o zdrowiu psychicznym i edukacji.')
         src=src[:target.start(2)]+h(text)+src[target.end(2):]
     # The main heading stays the person's name, but add an explicit professional description to assist scanning.
     return src
@@ -289,32 +289,46 @@ def update_catalogue(src,lang,pre):
     return src
 
 def jsonld_for(path,lang):
-    me=PROFILE[lang]['name'];selfurl=BASE+LANG[lang]['profile']
+    me=PROFILE[lang]['name'];selfurl=BASE+path.as_posix().removesuffix('index.html')
     person={"@type":"Person","@id":BASE+"#person","name":me,
-            "alternateName":["Dawid Karol Kolodziej","Dawid Karol Kołodziej"],
-            "url":BASE,"image":BASE+"assets/DawidKolodziej.png",
+            "alternateName":PROFILE["pl" if lang=="en" else "en"]["name"],
+            "url":BASE,"image":BASE+"assets/portraits/hero.webp",
+            "givenName":"Dawid Karol","familyName":me.split()[-1],
+            "identifier":{"@type":"PropertyValue","propertyID":"ORCID","value":SITE["orcid"].split("/")[-1]},
+            "worksFor":{"@type":"Organization","name":"headspace Mackay","parentOrganization":{"@type":"Organization","name":"North and West Remote Health"}},
+            "hasCredential":{"@type":"EducationalOccupationalCredential","name":"PACFA Clinical Registrant","url":PACFA_PROFILE_URL},
             "jobTitle":["Senior Mental Health Clinician","Psychotherapist","Counsellor","Organisational Leader"],
-            "sameAs":[u for _,u in IDENTIFIERS],
+            "sameAs":[PACFA_PROFILE_URL]+[u for _,u in IDENTIFIERS],
             "description":PROFILE[lang]['intro']}
     if path.as_posix() in ('index.html','pl/index.html','profile/index.html','pl/profil/index.html'):
         return {"@context":"https://schema.org","@graph":[person,{"@type":"ProfilePage","@id":selfurl+"#webpage","url":selfurl,"mainEntity":{"@id":BASE+"#person"},"inLanguage":lang}]}
+    if path.as_posix() in ('publications/index.html','pl/publikacje/index.html'):
+        items=sorted((item for item in PUBLICATIONS if item['status']=='published'),key=lambda x:x['date'],reverse=True)
+        return {'@context':'https://schema.org','@type':'CollectionPage','url':selfurl,'inLanguage':lang,
+                'about':{'@type':'Person','@id':BASE+'#person','name':me,'url':BASE},
+                'mainEntity':{'@type':'ItemList','numberOfItems':len(items),'itemListElement':[
+                    {'@type':'ListItem','position':n,'name':item['title'][lang],
+                     'url':BASE+('works/' if lang=='en' else 'pl/publikacje/')+item['slug']+'/'}
+                    for n,item in enumerate(items,1)]}}
     if path.parts[0]=='works' or path.as_posix().startswith('pl/publikacje/') and len(path.parts)>3:
         slug=path.parts[-2]
         item=next((p for p in PUBLICATIONS if p['slug']==slug),None)
         if item is None or item.get('status')!='published':return None
         return {"@context":"https://schema.org","@type":"ScholarlyArticle" if item['kind']=='article' else "CreativeWork",
-                "headline":item['title'][lang],"description":item['description'][lang],
-                "author":{"@type":"Person","@id":BASE+"#person","name":me},
+                "@id":selfurl+"#publication","headline":item['title'][lang],"description":item['description'][lang],
+                "author":{"@type":"Person","@id":BASE+"#person","name":me,"url":BASE,"sameAs":[SITE["orcid"],SITE["scholar"]]},
                 "datePublished":item['date'],"inLanguage":lang,
                 "image":BASE+item['cover'],
                 "url":BASE+('works/' if lang=='en' else 'pl/publikacje/')+slug+'/',
-                **({"identifier":"https://doi.org/"+item['doi']} if item.get('doi') else {})}
-    return None
+                **({"identifier":"https://doi.org/"+item['doi']} if item.get('doi') and item.get('doiStatus','active') in ('active','author-provided') else {}),
+                "sameAs":[x['url'] for x in item['links'] if x.get('scope')=='record']}
+    return {"@context":"https://schema.org","@type":"ImageGallery" if "galer" in selfurl or "gallery" in selfurl else "WebPage",
+            "url":selfurl,"inLanguage":lang,"about":{"@type":"Person","@id":BASE+"#person","name":me,"url":BASE}}
 
 def repair_metadata(src,path,lang):
     name=PROFILE[lang]['name'];s=src
     if path.as_posix() in ('index.html','pl/index.html'):
-        title=name+" — Mental Health, Research & Leadership" if lang=='en' else name+" — zdrowie psychiczne, publikacje i organizacje"
+        title=name+" — Psychotherapist and Senior Mental Health Clinician" if lang=='en' else name+" — psychoterapeuta w Australii i autor publikacji"
         s=re.sub(r'<title>.*?</title>','<title>'+h(title)+'</title>',s,count=1,flags=re.S)
         s=re.sub(r'<meta property="og:title" content="[^"]*">','<meta property="og:title" content="'+h(title,quote=True)+'">',s,count=1)
         s=re.sub(r'<meta name="description" content="[^"]*">','<meta name="description" content="'+h(PROFILE[lang]['intro'],quote=True)+'">',s,count=1)
@@ -331,6 +345,16 @@ def repair_metadata(src,path,lang):
         item=next((p for p in PUBLICATIONS if p['slug']==slug),None)
         if item:
             s=re.sub(r'<meta property="og:image" content="[^"]*">','<meta property="og:image" content="'+BASE+h(item['cover'],quote=True)+'">',s,count=1)
+    canonical=BASE+path.as_posix().removesuffix('index.html')
+    s=re.sub(r'<meta property="og:url"[^>]*>', '', s)
+    s=s.replace('</head>', '<meta property="og:url" content="'+h(canonical)+'"></head>',1)
+    if path.as_posix() in ('index.html','pl/index.html','profile/index.html','pl/profil/index.html'):
+        bio=('Dawid Karol Kołodziej, psychoterapeuta i Senior Mental Health Clinician w headspace Mackay. Praktyka od 2013 roku, kwalifikacje PACFA i publikacje.' if lang=='pl' else
+             'Dawid Karol Kolodziej, psychotherapist and Senior Mental Health Clinician at headspace Mackay. Clinical practice since 2013, PACFA credentials and publications.')
+        if 'profil' in path.as_posix():
+            bio=('Wykształcenie, rejestracja w PACFA i doświadczenie Dawida Karola Kołodzieja w pracy z młodzieżą i rodzinami w Queensland w Australii.' if lang=='pl' else
+                 'Education, PACFA registration and professional experience of Dawid Karol Kolodziej working with young people and families in Queensland, Australia.')
+        s=re.sub(r'(<meta (?:name="description"|property="og:description") content=")[^"]*',lambda m:m[1]+h(bio),s)
     ld=jsonld_for(path,lang)
     s=re.sub(r'<script type="application/ld\+json">[\s\S]*?</script>','',s)
     if ld:s=s.replace('</head>','<script type="application/ld+json">'+js(ld)+'</script></head>',1)

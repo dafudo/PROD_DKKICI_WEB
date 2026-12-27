@@ -9,6 +9,7 @@ from pathlib import Path
 from html import escape
 import re
 import hashlib
+import json
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -38,21 +39,41 @@ def translate_publications(page,lang):
         page=page.replace(old,new)
     # Single set of author-library destinations, without repeating retailers under each work.
     if 'class="gp-section" id="bookstores"' in page:
-        intro = ('Przeglądaj publikacje w bibliotekach autora i repozytorium Zenodo.' if pl else
-                 'Explore published works in the author’s libraries and Zenodo repository.')
-        title = 'Biblioteki cyfrowe' if pl else 'Digital editions'
-        destinations = (
-            ('Apple Books', 'https://books.apple.com/us/author/dawid-karol-ko%C5%82odziej/id1815567168'),
-            ('Google Play Books', 'https://play.google.com/store/search?q=Dawid%20Karol%20Kolodziej&c=books'),
-            ('Zenodo', 'https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A%22Kolodziej%2C%20Dawid%20Karol%22&l=list&p=1&s=10&sort=bestmatch'),
-        )
+        site = json.loads((ROOT/'data/site.json').read_text('utf-8'))
+        intro = ('Pełną listę prac i cytowań znajdziesz w moich profilach naukowych.' if pl else
+                 'Explore my research profiles for publications and citations.')
+        title = 'Profile naukowe' if pl else 'Research profiles'
+        destinations = (('Google Scholar', site['scholar']), ('ORCID', site['orcid']))
         from html import escape as esc
         links = ''.join(
             '<a href="'+esc(url, quote=True)+'" target="_blank" rel="noopener noreferrer">'+
             esc(label)+' ↗</a>' for label,url in destinations
         )
+        works = json.loads((ROOT/'data/publications.json').read_text('utf-8'))
+        prefix = '../../' if pl else '../'
+        shelves = ''
+        for pending in (True, False):
+            cards = []
+            for item in works:
+                if pending:
+                    if item['status'] != 'in_progress':
+                        continue
+                    url = prefix + ('pl/publikacje/' if pl else 'works/') + item['slug'] + '/'
+                else:
+                    if item['status'] != 'published' or not any(x['label']=='Zenodo' for x in item['links']):
+                        continue
+                    code = item.get('googlePlayId', '')
+                    if not re.fullmatch('[A-Za-z0-9_-]+', code):
+                        continue
+                    url = 'https://play.google.com/store/books/details?id=' + code
+                name = item.get('titleShort', item['title'])[lang]
+                cards.append('<a href="'+esc(url)+'"><img loading="lazy" alt="" src="'+prefix+esc(item['cover'])+'"><span>'+esc(name)+' ↗</span></a>')
+            if cards:
+                heading = ('W przygotowaniu' if pl else 'Work in progress') if pending else 'Google Play Books'
+                anchor = 'in-progress' if pending else 'google-books'
+                shelves += '<div class="author-shelf" id="'+anchor+'"><h2>'+heading+'</h2><div>'+''.join(cards)+'</div></div>'
         replacement = ('<section class="gp-section" id="bookstores"><div class="container">'+
-             '<div class="gp-section__top"><p class="eyebrow">'+esc(title)+'</p>'+
+             shelves+'<div class="gp-section__top">'+
              '<h2>'+esc(title)+'</h2><p>'+esc(intro)+'</p></div>'+
              '<nav class="detail-actions" aria-label="'+esc(title)+'">'+links+'</nav>'+
              '</div></section>')
@@ -154,6 +175,7 @@ def main():
             version=hashlib.sha256(asset.read_bytes()).hexdigest()[:12]
             return match.group(1)+'?v='+version+'"'
         source=re.sub(r'(href="(?:[.][.]/)*(css/[a-z-]+[.]css))(?:[?][^"]*)?"', version_style, source)
+        source=re.sub(r'(src="(?:[.][.]/)*(js/showcase[.]js))(?:[?][^"]*)?"', version_style, source)
         path.write_text(source,'utf-8')
     print('Finished',len(pages),'pages with corrected branding, biography and layout labels')
 

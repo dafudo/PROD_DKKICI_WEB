@@ -113,21 +113,27 @@ def gallery_page(lang):
  categories=list(labels)
  filters=''.join(f'<button type="button" data-gallery-filter="{x}" aria-pressed="{str(x=="all").lower()}">{labels[x]}</button>' for x in categories)
  figures=''
- for x in gallery:
+ # Lead with documentary photographs, keep edited imagery in its own closing group.
+ lead=['21.webp','12.webp','16.webp','6.webp','18.webp','1.webp','3.webp']
+ def priority(item):
+  file=item['image'].split('/')[-1]
+  return lead.index(file) if file in lead else len(lead)+int(item.get('editorial',False))
+ for x in sorted(gallery,key=priority):
   name=e(x['title'][lang],quote=True);category=labels[x['category']]
   note=(' / EDITED COMPOSITION' if not pl else ' / KOMPOZYCJA REDAKCYJNA') if x.get('editorial') else ''
   figures+=f'''<figure class="showcase-photo" data-gallery-item="{e(x['category'])}">
 <a href="{p+e(x['original'])}" data-gallery-open="{p+e(x['image'])}" data-title="{name}" data-alt="{name}" data-section="{e(category+note)}">
 <img src="{p+e(x['image'])}" loading="lazy" width="{x['width']}" height="{x['height']}" alt="{name}"></a>
 <figcaption><small>{e(category+note)}</small>{e(x['title'][lang])}</figcaption></figure>'''
- body+='<section class="showcase-section" id="collection"><div class="container">'+section_head(lang,'01 / ARCHIVE' if not pl else '01 / ARCHIWUM',
-  'A visual<br><em>record.</em>' if not pl else 'Zapisane<br><em>momenty.</em>',
-  str(len(gallery))+(' photographs, grouped by context.' if not pl else ' zdjęć, uporządkowanych tematycznie.'))
- body+='<div class="showcase-filterbar" role="group" aria-label="'+e('Kategorie zdjęć' if pl else 'Photo categories')+'">'+filters+'</div><p class="showcase-eyebrow"><span data-gallery-count>'+str(len(gallery)).zfill(2)+'</span> '+('photographs' if not pl else 'zdjęć')+'</p>'
+ body+='<section class="showcase-section" id="collection"><div class="container">'
+ body+='<div class="showcase-filterbar" role="group" aria-label="'+e('Kategorie zdjęć' if pl else 'Photo categories')+'">'+filters+'</div><p class="showcase-eyebrow"><span aria-live="polite" data-gallery-count>'+str(len(gallery)).zfill(2)+'</span> '+('photographs' if not pl else 'zdjęć')+'</p>'
  body+='<div class="showcase-photo-grid" data-gallery-list>'+figures+'</div><p class="showcase-gallery-note">'+e(w[lang]['gallery_caption'])+'</p></div></section>'
  body+=f'''<dialog class="showcase-modal" id="photo-viewer" aria-labelledby="photo-view-title"><div class="showcase-modal__top">
 <strong id="photo-view-title" data-photo-title>{'Fotografia' if pl else 'Photograph'}</strong><button type="button" data-gallery-close aria-label="{'Zamknij' if pl else 'Close'}">×</button>
-</div><img data-photo-full alt=""><p class="showcase-modal__bottom" data-photo-label></p></dialog>'''
+</div><img data-photo-full alt=""><div class="showcase-modal__bottom">
+<button type="button" data-step="-1" aria-label="{'Poprzednie zdjęcie' if pl else 'Previous photo'}">←</button>
+<span data-photo-label aria-live="polite"></span>
+<button type="button" data-step="1" aria-label="{'Następne zdjęcie' if pl else 'Next photo'}">→</button></div></dialog>'''
  base(lang,'gallery','Photography & Archive' if not pl else 'Galeria fotografii',
  ('Fotografie z wykładów, szkoleń, wystąpień medialnych, projektów edukacyjnych i działalności organizacyjnej.' if pl else 'Photographs of speaking, teaching, media work, education and professional leadership.'),body)
 def main():

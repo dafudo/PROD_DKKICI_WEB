@@ -97,7 +97,7 @@
   }
   function showPublication(p, push=true) {
     if(!dialog || !p)return;
-    current=p;dialog.classList.toggle('is-long-title',titleOf(p).length>62);asText(title,titleOf(p));asText(subtitle,subtitleOf(p));asText(description,details(p));
+    current=p;dialog.classList.toggle('is-long-title',titleOf(p).length>62);asText(title,titleOf(p));asText(subtitle,subtitleOf(p));subtitle.hidden=titleOf(p).toLowerCase().includes(subtitleOf(p).toLowerCase());asText(description,details(p));
     cover.src=root+p.cover;cover.alt=titleOf(p) + (lang === 'pl' ? ' — okładka publikacji' : ' — cover');
     facts.replaceChildren();
     [[tr.year,p.year],[tr.format,labelFor(null,p.kind)],[tr.topic,labelFor(null,p.category)]].forEach(([k,v])=>{
@@ -106,10 +106,17 @@
     });
     links.replaceChildren();
     const available=[...(p.links||[])].filter(x=>validUrl(x.url));
-    available.forEach(x=>links.append(makeExternal(validUrl(x.url),x.label || (lang === 'pl' ? 'Źródło publikacji' : 'Publication source'))));
+    available.forEach(x=>{
+      const url=lang==='pl' && x.url==='https://dkk.hqici.com/publications/#google-books'
+        ? 'https://dkk.hqici.com/pl/publikacje/#google-books' : validUrl(x.url);
+      const label=x.label==='Journal' && lang==='pl' ? 'Czasopismo' : x.label;
+      links.append(makeExternal(url,label || tr.links));
+    });
     linkMessage.hidden=available.length>0;
     asText(linkMessage,tr.coming);
     full.href=detailPath(p);
+    links.append(makeExternal('https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(full.href),
+      lang === 'pl' ? 'Udostępnij na LinkedIn' : 'Share on LinkedIn'));
     if(!dialog.open)dialog.showModal();
     document.body.classList.add('modal-open');
     if(push) {

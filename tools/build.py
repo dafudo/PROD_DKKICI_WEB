@@ -15,7 +15,7 @@ assert isinstance(P, list) and all(isinstance(x, dict) for x in P)
 assert len(set(x['slug'] for x in P)) == len(P), 'Slugs must be unique'
 for x in P:
     assert x['slug'].replace('-','').isalnum() and x['slug'] == x['slug'].lower(), 'Invalid slug'
-    assert x['status'] in ('preview', 'published', 'archived')
+    assert x['status'] in ('preview', 'published', 'archived', 'in_progress')
     assert x['kind'] in ('book','journal','article','research','working_paper','resource')
     assert x['category'] in ('psychology','education','business','practice','ideas')
     assert len(x['date']) in (4,10)
@@ -168,12 +168,15 @@ def home_page(lang,prefix):
 
 def detail_page(pub,lang,prefix):
     t=I[lang]; title=pub['title'][lang]; subtitle=pub['subtitle'][lang]
+    subtitle_html = '' if subtitle.casefold() in title.casefold() else f'<p class="detail-subtitle">{e(subtitle)}</p>'
     links=[]
     for l in pub.get('links',[]):
         url=l.get('url',''); name=l.get('label','')
+        if lang == 'pl' and url == 'https://dkk.hqici.com/publications/#google-books':
+            url = 'https://dkk.hqici.com/pl/publikacje/#google-books'
+        if name == 'Journal' and lang == 'pl': name = 'Czasopismo'
         if url.startswith('https://'):
             links.append(f'<a rel="noopener noreferrer" target="_blank" href="{e(url)}">{e(name)} ↗</a>')
-    if pub.get('doi') and pub.get('doiStatus','active') == 'active': links.append(f'<a rel="noopener noreferrer" target="_blank" href="https://doi.org/{e(pub["doi"])}">DOI: {e(pub["doi"])} ↗</a>')
     if not links: links.append(f'<p class="muted">{e(t["noLinks"])}</p>')
     others=[p for p in P if p['slug']!=pub['slug'] and p['status']=='published'][:2]
     extra=''.join(card(p,lang,prefix) for p in others)
@@ -181,6 +184,10 @@ def detail_page(pub,lang,prefix):
     cover_alt = e(title) + ((' — kompozycja redakcyjna' if lang=='pl' else ' — editorial website artwork') if editorial else (' — okładka publikacji' if lang=='pl' else ' — publication cover'))
     cover_note = ''  # No editorial placeholder disclaimer is shown to visitors.
     preview=f'<p class="detail-note">{e(t["previewNote"])}</p>' if pub['status']!='published' else ''
+    status_label = t['preview'] if pub['status']!='published' else t['publishedLabel']
+    if pub['status']=='in_progress':
+        status_label = 'W przygotowaniu' if lang=='pl' else 'Work in progress'
+        preview = ''
     back=prefix+('pl/publikacje/' if lang=='pl' else 'publications/')
     # Stable canonical URL: keep this independent of book vendors and modal query parameters.
     permanent='https://dkk.hqici.com/'+href_for(pub,lang)
@@ -188,7 +195,7 @@ def detail_page(pub,lang,prefix):
     share_label='Udostępnij na LinkedIn' if lang=='pl' else 'Share on LinkedIn'
     cover_class='detail-cover detail-cover--spotlight' if pub.get('spotlight') else 'detail-cover'
     permalink_label='Stały adres publikacji' if lang=='pl' else 'Permanent publication URL'
-    body=f'''<main id="main" class="detail-main"><div class="container"><a class="detail-back" href="{e(back)}">← {e(t['detailBack'])}</a><div class="detail-grid"><div class="detail-copy"><p class="eyebrow accent">{e(t['categoryLabels'][pub['category']])} / {e(t['typeLabels'][pub['kind']])}</p><h1 class="detail-title">{e(title)}</h1><p class="detail-subtitle">{e(subtitle)}</p><p class="detail-summary">{e(pub['description'][lang])}</p><div class="detail-facts"><div><span class="eyebrow">{e(t['published'])}</span><span>{e(pub['year'])}</span></div><div><span class="eyebrow">{e(t['type'])}</span><span>{e(t['typeLabels'][pub['kind']])}</span></div><div><span class="eyebrow">{e(t['subject'])}</span><span>{e(t['categoryLabels'][pub['category']])}</span></div><div><span class="eyebrow">STATUS</span><span>{e(t['preview'] if pub['status']!='published' else t['publishedLabel'])}</span></div></div><div class="detail-actions">{''.join(links)}<button class="secondary" type="button" data-copy-link data-copied="{e(t['copied'])}" data-failed="{e(t['unavailable'])}">{e(t['share'])}</button><a class="detail-share-linkedin" href="{e(linkedin)}" rel="noopener noreferrer" target="_blank">{e(share_label)} ↗</a></div><div class="detail-permalink"><span>{e(permalink_label)}</span><a href="{e(permanent)}">{e(permanent)}</a></div>{preview}</div><div class="{cover_class}"><img src="{e(prefix+pub['cover'])}" alt="{cover_alt}">{cover_note}</div></div><div class="detail-other"><h2>{e(t['otherH'])}</h2><div class="featured-grid">{extra}</div></div></div></main>'''
+    body=f'''<main id="main" class="detail-main"><div class="container"><a class="detail-back" href="{e(back)}">← {e(t['detailBack'])}</a><div class="detail-grid"><div class="detail-copy"><p class="eyebrow accent">{e(t['categoryLabels'][pub['category']])} / {e(t['typeLabels'][pub['kind']])}</p>{('<p class="progress-status">'+status_label+'</p>') if pub['status']=='in_progress' else ''}<h1 class="detail-title">{e(title)}</h1>{subtitle_html}<p class="detail-summary">{e(pub['description'][lang])}</p><div class="detail-facts"><div><span class="eyebrow">{e(t['published'])}</span><span>{e(pub['year'])}</span></div><div><span class="eyebrow">{e(t['type'])}</span><span>{e(t['typeLabels'][pub['kind']])}</span></div><div><span class="eyebrow">{e(t['subject'])}</span><span>{e(t['categoryLabels'][pub['category']])}</span></div><div><span class="eyebrow">STATUS</span><span>{e(status_label)}</span></div></div><div class="detail-actions">{''.join(links)}<button class="secondary" type="button" data-copy-link data-copied="{e(t['copied'])}" data-failed="{e(t['unavailable'])}">{e(t['share'])}</button><a class="detail-share-linkedin" href="{e(linkedin)}" rel="noopener noreferrer" target="_blank">{e(share_label)} ↗</a></div><div class="detail-permalink"><span>{e(permalink_label)}</span><a href="{e(permanent)}">{e(permanent)}</a></div>{preview}</div><div class="{cover_class}"><img src="{e(prefix+pub['cover'])}" alt="{cover_alt}">{cover_note}</div></div><div class="detail-other"><h2>{e(t['otherH'])}</h2><div class="featured-grid">{extra}</div></div></div></main>'''
     return shell(lang,title,pub['description'][lang],prefix,body,detail=pub['slug'])
 
 (ROOT/'index.html').write_text(home_page('en',''),encoding='utf-8')

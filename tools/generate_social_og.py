@@ -111,7 +111,7 @@ def update_html():
             canonical = "https://dkk.hqici.com/" + route.removesuffix("index.html")
             seo_summary = (
                 "Analiza psychologii gier, monetyzacji, FOMO i etyki biznesu. "
-                "Praca koncepcyjna Dawida Karola Kolodzieja (2026)."
+                "Praca koncepcyjna Dawida Karola Kołodzieja (2026)."
                 if pl else
                 "Explore gaming psychology, monetisation, FOMO and business ethics "
                 "in Dawid Karol Kolodziej's 2026 conceptual working paper."
@@ -167,15 +167,20 @@ def update_html():
                 '<meta property="og:title" content="'+paper_title+'">',
                 html, count=1
             )
+            # The general metadata pass supplies the canonical author and source identifiers.
+            ld_pattern = r'<script type="application/ld[+]json">(.*?)</script>'
+            source = json.loads(re.search(ld_pattern, html, re.S)[1])
+            html = re.sub(ld_pattern, '', html, flags=re.S)
+            html = re.sub(r'<meta (?:property="(?:og:url|article:published_time)"|name="twitter:(?:card|title|description)") [^>]*>', '', html)
             schema = {
+                **source,
                 "@context": "https://schema.org",
                 "@type": "ScholarlyArticle",
                 "@id": canonical + "#publication",
                 "headline": "The Price of Play: Psychology, Business Ethics and the Changing Value of Digital Gaming (2013–2026)",
                 "name": "The Price of Play",
                 "description": seo_summary,
-                "author": {"@type": "Person", "name": "Dawid Karol Kolodziej",
-                           "url": "https://dkk.hqici.com/"},
+
                 "datePublished": "2026-10-22",
                 "inLanguage": "en",
                 "creativeWorkStatus": "Working paper (not peer reviewed)",

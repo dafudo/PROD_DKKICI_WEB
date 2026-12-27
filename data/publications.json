@@ -49,24 +49,34 @@
     ],
     "links": [
       {
-        "label": "Zenodo",
-        "url": "https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A%22Kolodziej%2C%20Dawid%20Karol%22&l=list&p=1&s=10&sort=bestmatch",
-        "scope": "author"
-      },
-      {
         "label": "Apple Books",
         "url": "https://books.apple.com/us/author/dawid-karol-ko%C5%82odziej/id1815567168",
         "scope": "author"
       },
       {
         "label": "Google Play Books",
-        "url": "https://play.google.com/store/search?q=Dawid%20Karol%20Kolodziej&c=books",
+        "url": "https://dkk.hqici.com/publications/#google-books",
+        "scope": "author"
+      },
+      {
+        "label": "Zenodo",
+        "url": "https://doi.org/10.5281/zenodo.23552127",
+        "scope": "record"
+      },
+      {
+        "label": "Google Scholar",
+        "url": "https://scholar.google.com/citations?user=u76jDVcAAAAJ&hl=pl",
+        "scope": "author"
+      },
+      {
+        "label": "ORCID",
+        "url": "https://orcid.org/0009-0007-5526-2576",
         "scope": "author"
       }
     ],
-    "readUrl": "",
-    "doi": "10.5281/zenodo.23552129",
-    "doiStatus": "author-provided-unverified"
+    "readUrl": "https://doi.org/10.5281/zenodo.23552127",
+    "doi": "10.5281/zenodo.23552127",
+    "doiStatus": "author-provided"
   },
   {
     "slug": "from-media-audience-to-critical-citizen",
@@ -99,18 +109,28 @@
     "doiStatus": "pending",
     "links": [
       {
-        "label": "Zenodo",
-        "url": "https://zenodo.org/records/23513807",
-        "scope": "record"
-      },
-      {
         "label": "Apple Books",
         "url": "https://books.apple.com/us/author/dawid-karol-ko%C5%82odziej/id1815567168",
         "scope": "author"
       },
       {
         "label": "Google Play Books",
-        "url": "https://play.google.com/store/search?q=Dawid%20Karol%20Kolodziej&c=books",
+        "url": "https://dkk.hqici.com/publications/#google-books",
+        "scope": "author"
+      },
+      {
+        "label": "Zenodo",
+        "url": "https://zenodo.org/records/23513807",
+        "scope": "record"
+      },
+      {
+        "label": "Google Scholar",
+        "url": "https://scholar.google.com/citations?user=u76jDVcAAAAJ&hl=pl",
+        "scope": "author"
+      },
+      {
+        "label": "ORCID",
+        "url": "https://orcid.org/0009-0007-5526-2576",
         "scope": "author"
       }
     ],
@@ -165,18 +185,28 @@
     "coverSource": "author-provided",
     "links": [
       {
-        "label": "Zenodo",
-        "url": "https://zenodo.org/records/23484420",
-        "scope": "record"
-      },
-      {
         "label": "Apple Books",
         "url": "https://books.apple.com/us/author/dawid-karol-ko%C5%82odziej/id1815567168",
         "scope": "author"
       },
       {
         "label": "Google Play Books",
-        "url": "https://play.google.com/store/search?q=Dawid%20Karol%20Kolodziej&c=books",
+        "url": "https://dkk.hqici.com/publications/#google-books",
+        "scope": "author"
+      },
+      {
+        "label": "Zenodo",
+        "url": "https://doi.org/10.5281/zenodo.23484420",
+        "scope": "record"
+      },
+      {
+        "label": "Google Scholar",
+        "url": "https://scholar.google.com/citations?user=u76jDVcAAAAJ&hl=pl",
+        "scope": "author"
+      },
+      {
+        "label": "ORCID",
+        "url": "https://orcid.org/0009-0007-5526-2576",
         "scope": "author"
       }
     ],
@@ -231,18 +261,28 @@
     "coverSource": "author-provided",
     "links": [
       {
-        "label": "Zenodo",
-        "url": "https://zenodo.org/records/23460511",
-        "scope": "record"
-      },
-      {
         "label": "Apple Books",
         "url": "https://books.apple.com/us/author/dawid-karol-ko%C5%82odziej/id1815567168",
         "scope": "author"
       },
       {
         "label": "Google Play Books",
-        "url": "https://play.google.com/store/search?q=Dawid%20Karol%20Kolodziej&c=books",
+        "url": "https://dkk.hqici.com/publications/#google-books",
+        "scope": "author"
+      },
+      {
+        "label": "Zenodo",
+        "url": "https://zenodo.org/records/23460511",
+        "scope": "record"
+      },
+      {
+        "label": "Google Scholar",
+        "url": "https://scholar.google.com/citations?user=u76jDVcAAAAJ&hl=pl",
+        "scope": "author"
+      },
+      {
+        "label": "ORCID",
+        "url": "https://orcid.org/0009-0007-5526-2576",
         "scope": "author"
       }
     ],
@@ -273,19 +313,29 @@
     "cover": "assets/book_covers/support-needs.webp",
     "links": [
       {
+        "label": "Apple Books",
+        "url": "https://books.apple.com/us/author/dawid-karol-ko%C5%82odziej/id1815567168",
+        "scope": "author"
+      },
+      {
+        "label": "Google Play Books",
+        "url": "https://dkk.hqici.com/publications/#google-books",
+        "scope": "author"
+      },
+      {
         "label": "Zenodo",
         "url": "https://zenodo.org/records/23443068",
         "scope": "record"
       },
       {
-        "label": "Apple Books",
-        "url": "https://books.apple.com/us/book/from-deficit-description-to-support-needs/id6824096092",
-        "scope": "edition"
+        "label": "Google Scholar",
+        "url": "https://scholar.google.com/citations?user=u76jDVcAAAAJ&hl=pl",
+        "scope": "author"
       },
       {
-        "label": "Google Play Books",
-        "url": "https://play.google.com/store/books/details?id=C3ocEgAAQBAJ",
-        "scope": "edition"
+        "label": "ORCID",
+        "url": "https://orcid.org/0009-0007-5526-2576",
+        "scope": "author"
       }
     ],
     "readUrl": "https://zenodo.org/records/23443068",
@@ -332,19 +382,29 @@
     "cover": "assets/book_covers/from-case-description-to-diagnostic-hypothesis.webp",
     "links": [
       {
+        "label": "Apple Books",
+        "url": "https://books.apple.com/us/author/dawid-karol-ko%C5%82odziej/id1815567168",
+        "scope": "author"
+      },
+      {
+        "label": "Google Play Books",
+        "url": "https://dkk.hqici.com/publications/#google-books",
+        "scope": "author"
+      },
+      {
         "label": "Zenodo",
         "url": "https://zenodo.org/records/23426826",
         "scope": "record"
       },
       {
-        "label": "Apple Books",
-        "url": "https://books.apple.com/us/book/from-case-description-to-diagnostic-hypothesis/id6823856702",
-        "scope": "edition"
+        "label": "Google Scholar",
+        "url": "https://scholar.google.com/citations?user=u76jDVcAAAAJ&hl=pl",
+        "scope": "author"
       },
       {
-        "label": "Google Play Books",
-        "url": "https://play.google.com/store/books/details?id=Jh8cEgAAQBAJ",
-        "scope": "edition"
+        "label": "ORCID",
+        "url": "https://orcid.org/0009-0007-5526-2576",
+        "scope": "author"
       }
     ],
     "readUrl": "https://zenodo.org/records/23426826",
@@ -392,19 +452,29 @@
     "cover": "assets/book_covers/family-context-risk-protection.webp",
     "links": [
       {
-        "label": "Zenodo",
-        "url": "https://zenodo.org/records/23381111",
-        "scope": "record"
-      },
-      {
         "label": "Apple Books",
         "url": "https://books.apple.com/us/author/dawid-karol-ko%C5%82odziej/id1815567168",
         "scope": "author"
       },
       {
         "label": "Google Play Books",
-        "url": "https://play.google.com/store/books/details?id=rIMbEgAAQBAJ",
-        "scope": "edition"
+        "url": "https://dkk.hqici.com/publications/#google-books",
+        "scope": "author"
+      },
+      {
+        "label": "Zenodo",
+        "url": "https://zenodo.org/records/23381111",
+        "scope": "record"
+      },
+      {
+        "label": "Google Scholar",
+        "url": "https://scholar.google.com/citations?user=u76jDVcAAAAJ&hl=pl",
+        "scope": "author"
+      },
+      {
+        "label": "ORCID",
+        "url": "https://orcid.org/0009-0007-5526-2576",
+        "scope": "author"
       }
     ],
     "readUrl": "https://zenodo.org/records/23381111",
@@ -447,19 +517,29 @@
     "cover": "assets/book_covers/open-assertiveness.webp",
     "links": [
       {
-        "label": "Zenodo",
-        "url": "https://zenodo.org/records/23357448",
-        "scope": "record"
-      },
-      {
         "label": "Apple Books",
         "url": "https://books.apple.com/us/author/dawid-karol-ko%C5%82odziej/id1815567168",
         "scope": "author"
       },
       {
         "label": "Google Play Books",
-        "url": "https://play.google.com/store/books/details?id=mZMaEgAAQBAJ",
-        "scope": "edition"
+        "url": "https://dkk.hqici.com/publications/#google-books",
+        "scope": "author"
+      },
+      {
+        "label": "Zenodo",
+        "url": "https://zenodo.org/records/23357448",
+        "scope": "record"
+      },
+      {
+        "label": "Google Scholar",
+        "url": "https://scholar.google.com/citations?user=u76jDVcAAAAJ&hl=pl",
+        "scope": "author"
+      },
+      {
+        "label": "ORCID",
+        "url": "https://orcid.org/0009-0007-5526-2576",
+        "scope": "author"
       }
     ],
     "readUrl": "https://zenodo.org/records/23357448",
@@ -501,19 +581,29 @@
     "cover": "assets/book_covers/authority-without-authoritarianism.webp",
     "links": [
       {
-        "label": "Zenodo",
-        "url": "https://zenodo.org/records/23357877",
-        "scope": "record"
-      },
-      {
         "label": "Apple Books",
         "url": "https://books.apple.com/us/author/dawid-karol-ko%C5%82odziej/id1815567168",
         "scope": "author"
       },
       {
         "label": "Google Play Books",
-        "url": "https://play.google.com/store/books/details?id=0voaEgAAQBAJ",
-        "scope": "edition"
+        "url": "https://dkk.hqici.com/publications/#google-books",
+        "scope": "author"
+      },
+      {
+        "label": "Zenodo",
+        "url": "https://zenodo.org/records/23357877",
+        "scope": "record"
+      },
+      {
+        "label": "Google Scholar",
+        "url": "https://scholar.google.com/citations?user=u76jDVcAAAAJ&hl=pl",
+        "scope": "author"
+      },
+      {
+        "label": "ORCID",
+        "url": "https://orcid.org/0009-0007-5526-2576",
+        "scope": "author"
       }
     ],
     "readUrl": "https://zenodo.org/records/23357877",
@@ -553,7 +643,18 @@
     "featured": false,
     "status": "preview",
     "cover": "assets/cover-motivation.svg",
-    "links": [],
+    "links": [
+      {
+        "label": "Google Scholar",
+        "url": "https://scholar.google.com/citations?user=u76jDVcAAAAJ&hl=pl",
+        "scope": "author"
+      },
+      {
+        "label": "ORCID",
+        "url": "https://orcid.org/0009-0007-5526-2576",
+        "scope": "author"
+      }
+    ],
     "readUrl": "",
     "spotlight": false
   }

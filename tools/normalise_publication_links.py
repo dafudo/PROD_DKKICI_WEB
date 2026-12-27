@@ -1,12 +1,5 @@
 #!/usr/bin/env python3
-"""Populate stable per-publication source buttons from canonical catalogue metadata.
-
-Run before tools/build.py. Published pages always receive Zenodo, Apple Books,
-and Google Play Books buttons. A verified edition link wins over an author
-catalogue; a known Zenodo record wins over the creator's Zenodo archive.
-The same publications.json powers static work pages and the JS catalogue modal.
-New publications inherit buttons without three manual entries.
-"""
+"""Build source buttons for both static pages and catalogue dialogs."""
 from __future__ import annotations
 
 import json
@@ -14,7 +7,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-LABELS = ("Zenodo", "Apple Books", "Google Play Books")
+LABELS = ("Zenodo", "Apple Books", "Google Play Books", "Google Scholar", "ORCID", "Journal")
 
 
 def safe_url(url, hosts):
@@ -36,71 +29,38 @@ def zenodo_record(url):
     if p.hostname == "doi.org" and p.path.startswith("/10.5281/zenodo."):
         identifier = p.path.removeprefix("/10.5281/zenodo.")
         if identifier.isdigit():
-            return "https://zenodo.org/records/" + identifier
-    return ""
-
-
-def edition_url(pub, label):
-    allowed = {"Apple Books": {"books.apple.com"},
-               "Google Play Books": {"play.google.com"}}[label]
-    for item in pub.get("editionLinks", []):
-        if item.get("label") == label:
-            url = safe_url(item.get("url"), allowed)
-            if url:
-                return url
-    if label == "Apple Books" and str(pub.get("appleBooksId", "")).isdigit():
-        return "https://books.apple.com/us/book/id" + str(pub["appleBooksId"])
-    if label == "Google Play Books" and pub.get("googlePlayId"):
-        identifier = str(pub["googlePlayId"])
-        if identifier.isalnum():
-            return "https://play.google.com/store/books/details?id=" + identifier
-    # Existing explicit individual-edition URLs may survive metadata migrations.
-    for item in pub.get("links", []):
-        if item.get("label") != label:
-            continue
-        url = safe_url(item.get("url"), allowed)
-        if not url:
-            continue
-        if label == "Apple Books" and "/book/" in urlsplit(url).path:
-            return url
-        if label == "Google Play Books" and "/store/books/details" in urlsplit(url).path:
-            return url
+            return "https://doi.org" + p.path
     return ""
 
 
 def standard_links(pub, site):
-    """Return exactly three standard links for published works, without fake edition claims."""
-    if pub.get("status") != "published":
-        return pub.get("links", [])
-
-    zenodo = ""
-    # A provided record is an explicit author instruction; do not infer a pending DOI.
-    for candidate in (pub.get("zenodoUrl", ""), pub.get("readUrl", "")):
-        zenodo = zenodo_record(candidate)
-        if zenodo:
-            break
-    if not zenodo and pub.get("doi") and pub.get("doiStatus", "active") == "active":
-        zenodo = zenodo_record("https://doi.org/" + pub["doi"])
-    if not zenodo:
-        for item in pub.get("links", []):
-            if item.get("label") == "Zenodo":
-                zenodo = zenodo_record(item.get("url"))
-                if zenodo:
-                    break
-
-    archive = safe_url(site.get("zenodo", ""), {"zenodo.org", "www.zenodo.org"})
-    apple_author = safe_url(site.get("appleBooksAuthor", ""), {"books.apple.com"})
-    google_author = safe_url(site.get("googlePlayBooksAuthor", ""), {"play.google.com"})
-    if not all((archive, apple_author, google_author)):
-        raise ValueError("Missing or invalid author catalogue link in data/site.json")
-
-    destinations = (
-        ("Zenodo", zenodo or archive, "record" if zenodo else "author"),
-        ("Apple Books", edition_url(pub, "Apple Books") or apple_author,
-         "edition" if edition_url(pub, "Apple Books") else "author"),
-        ("Google Play Books", edition_url(pub, "Google Play Books") or google_author,
-         "edition" if edition_url(pub, "Google Play Books") else "author"),
-    )
+    # journalUrl takes precedence when a paper also has a repository copy.
+    journal = pub.get("journalUrl", "")
+    doi = pub.get("doi") if pub.get("doiStatus", "active") == "active" else None
+    if not journal and doi and doi.startswith("10.") and not doi.startswith("10.5281/zenodo."):
+        journal = "https://doi.org/" + doi
+    if journal and not safe_url(journal, {urlsplit(journal).hostname} - {None}):
+        raise ValueError("Invalid journalUrl for " + pub["slug"])
+    candidates = [pub.get("zenodoUrl"), pub.get("readUrl"), "https://doi.org/" + (doi or "")]
+    candidates.extend(x.get("url") for x in pub.get("links", []) if x["label"] == "Zenodo")
+    zenodo = next((url for value in candidates if (url := zenodo_record(value))), "")
+    destinations = []
+    if pub["status"] != "published":
+        journal = zenodo = ""
+    if journal:
+        destinations.append(("Journal", journal, "record"))
+    elif zenodo:
+        destinations.extend([
+            ("Apple Books", safe_url(site["appleBooksAuthor"], {"books.apple.com"}), "author"),
+            ("Google Play Books", safe_url(site["googlePlayBooksAuthor"], {"play.google.com", "books.google.com", "dkk.hqici.com"}), "author"),
+            ("Zenodo", zenodo, "record"),
+        ])
+    destinations.extend([
+        ("Google Scholar", safe_url(site["scholar"], {"scholar.google.com"}), "author"),
+        ("ORCID", safe_url(site["orcid"], {"orcid.org"}), "author"),
+    ])
+    if any(not url for _, url, _ in destinations):
+        raise ValueError("Invalid author profile in data/site.json")
     links = [{"label": label, "url": url, "scope": scope}
              for label, url, scope in destinations]
     # Preserve other legitimate outbound links, without duplicating the standard buttons.
@@ -124,8 +84,10 @@ def run():
         data.write_text(json.dumps(publications, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     published = [p for p in publications if p["status"] == "published"]
     for p in published:
-        assert [x["label"] for x in p["links"][:3]] == list(LABELS), p["slug"]
-        assert len({x["label"] for x in p["links"][:3]}) == 3, p["slug"]
+        labels = [x["label"] for x in p["links"]]
+        assert labels.count("Google Scholar") == labels.count("ORCID") == 1
+        assert labels.count("Apple Books") == labels.count("Google Play Books") == labels.count("Zenodo")
+        assert not ("Journal" in labels and "Zenodo" in labels)
     print(f"Publication sources: {len(published)} published works, {updated} updated entries")
 
 

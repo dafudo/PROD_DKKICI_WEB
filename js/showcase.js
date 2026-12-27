@@ -23,15 +23,40 @@
      const img=modal.querySelector('[data-photo-full]');
      const title=modal.querySelector('[data-photo-title]');
      const counter=modal.querySelector('[data-photo-label]');
+     let photos=[], index=0;
+     function step(delta){
+       index=(index+delta+photos.length)%photos.length;
+       const link=photos[index];
+       img.src=link.dataset.galleryOpen;
+       img.alt=link.dataset.alt||'';
+       title.textContent=link.dataset.title||'';
+       counter.textContent=[index+1+' / '+photos.length,link.dataset.section].join(' · ');
+     }
+     modal.querySelectorAll('[data-step]').forEach(button=>{
+       button.addEventListener('click',()=>step(Number(button.dataset.step)));
+     });
+     modal.addEventListener('keydown',event=>{
+       if(event.key!=='ArrowLeft' && event.key!=='ArrowRight')return;
+       event.preventDefault();
+       step(event.key==='ArrowRight'?1:-1);
+     });
+     let start;
+     img.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
+     img.addEventListener('touchend',e=>{
+       if(!start)return;
+       const dx=e.changedTouches[0].clientX-start.clientX;
+       const dy=e.changedTouches[0].clientY-start.clientY;
+       if(Math.abs(dx)>55 && Math.abs(dx)>Math.abs(dy)*1.5)step(dx<0?1:-1);
+       start=null;
+     },{passive:true});
      gallery.addEventListener('click',event=>{
        const link=event.target.closest('a[data-gallery-open]');
        if(!link||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
        event.preventDefault();
        opener=link;
-       img.src=link.dataset.galleryOpen;
-       img.alt=link.dataset.alt||'';
-       title.textContent=link.dataset.title||'';
-       counter.textContent=link.dataset.section||'';
+       photos=items.filter(item=>!item.hidden).map(item=>item.querySelector('[data-gallery-open]'));
+       index=photos.indexOf(link);
+       step(0);
        if(!modal.open)modal.showModal();
        document.body.classList.add('modal-open');
      });
