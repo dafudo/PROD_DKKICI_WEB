@@ -144,6 +144,16 @@ def main():
             source=source.replace('</head>','<link rel="stylesheet" href="'+pre+'css/brand-fixes.css"></head>',1)
         if 'apple-touch-icon' not in source:
             source=source.replace('</head>','<link rel="apple-touch-icon" sizes="180x180" href="'+pre+'assets/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="'+pre+'assets/favicon-32x32.png"></head>',1)
+        source=re.sub(r'<meta name="theme-color"[^>]*>', '', source)
+        source=re.sub(r'<meta name="color-scheme"[^>]*>',
+                      '<meta name="color-scheme" content="dark"><meta name="theme-color" content="#09080e">', source)
+        source=re.sub(r'<link rel="preconnect" href="https://fonts[.][^>]*>', '', source)
+        # Version each shared stylesheet so a new palette is never mixed with cached styles.
+        def version_style(match):
+            asset=ROOT/match.group(2)
+            version=hashlib.sha256(asset.read_bytes()).hexdigest()[:12]
+            return match.group(1)+'?v='+version+'"'
+        source=re.sub(r'(href="(?:[.][.]/)*(css/[a-z-]+[.]css))(?:[?][^"]*)?"', version_style, source)
         path.write_text(source,'utf-8')
     print('Finished',len(pages),'pages with corrected branding, biography and layout labels')
 

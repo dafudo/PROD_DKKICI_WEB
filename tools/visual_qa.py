@@ -8,7 +8,7 @@ root=Path(__file__).resolve().parents[1]
 published_count=sum(1 for item in json.loads((root/'data/publications.json').read_text('utf-8')) if item.get('status')=='published')
 out=root/'qa/screens'
 out.mkdir(parents=True,exist_ok=True)
-base="http://127.0.0.1:8000/DKKICI/"
+base=f"http://127.0.0.1:8000/{root.name}/"
 urls=['','pl/','profile/','pl/profil/','leadership/','pl/organizacje/','media/','pl/media/','gallery/','pl/galeria/','publications/','pl/publikacje/']
 with sync_playwright() as p:
  browser=p.chromium.launch(headless=True,args=['--no-sandbox'])

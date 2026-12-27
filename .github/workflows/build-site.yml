@@ -204,7 +204,8 @@ jobs:
             assert 'css/publications.css?v=' in content,(name,'cache-busting stylesheet')
             assert 'js/publications.js?v=' in content,(name,'cache-busting script')
             if spotlight:
-              assert 'background:#f3f0e9' in content,(name,'quiet editorial background')
+              assert '.pub-highlight{position:relative;background:var(--panel)' in content,(name,'dark editorial panel')
+              assert 'name="color-scheme" content="dark"' in content,(name,'dark colour scheme')
               assert 'max-height:156px' in content,(name,'compact cover dimensions')
               assert 'max-width:104px' in content,(name,'compact cover dimensions')
             assert content.count('class="publication-tile publication-tile--spotlight"')==len(spotlight),(name,'spotlight tile')

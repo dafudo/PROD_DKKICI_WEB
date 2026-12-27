@@ -98,7 +98,7 @@ def hero_section(lang,pre):
  return f'''<section class="hero" aria-labelledby="hero-title"><div class="container hero-grid"><div class="hero-copy">
 <p class="eyebrow hero-kicker reveal">{'MENTAL HEALTH · EDUCATION · LEADERSHIP' if not pl else 'ZDROWIE PSYCHICZNE · EDUKACJA · PRZYWÓDZTWO'}</p>
 <h1 class="reveal" id="hero-title">Dawid Karol<br><em>Kołodziej.</em></h1>
-<div class="hero-intro reveal"><p>{e(intro)}</p><a class="text-link" href="#selected">{'Explore the work' if not pl else 'Poznaj dorobek'} <span class="arrow">↗</span></a></div></div>
+<div class="hero-intro reveal"><p>{e(intro)}</p><div class="hero-actions"><a class="text-link" href="#selected">{'Explore the work' if not pl else 'Poznaj dorobek'} <span class="arrow">↗</span></a><a class="contact-link" href="#contact">{'Kontakt' if pl else 'Contact'}</a></div></div></div>
 <div class="hero-visual reveal"><picture><source srcset="{pre}assets/portraits/hero.webp" type="image/webp">
 <img class="hero-photo" src="{pre}assets/DawidKolodziej.png" alt="Dawid Karol Kołodziej — portrait" fetchpriority="high" width="1050" height="1312"></picture>
 <div class="hero-visual-note"><strong class="eyebrow">DAWID KAROL KOŁODZIEJ</strong><span>QUEENSLAND · AUSTRALIA</span></div><span class="vertical-tag">DKK / PERSONAL ARCHIVE</span></div></div>
