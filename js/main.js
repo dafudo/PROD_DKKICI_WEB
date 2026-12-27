@@ -87,17 +87,5 @@
   modal?.addEventListener('click',e => { if(e.target === modal)closeFilm(); });
   window.addEventListener('keydown',e=> { if(e.key==='Escape' && modal?.classList.contains('is-open'))closeFilm(); });
 
-  $$('[data-copy-link]').forEach(btn => btn.addEventListener('click',async()=>{
-    const old = btn.textContent;
-    try {
-      await navigator.clipboard.writeText(window.location.href);
-      btn.textContent = btn.dataset.copied || 'Copied';
-    } catch {
-      const helper = document.createElement('textarea');
-      helper.value = window.location.href; document.body.appendChild(helper);helper.select();
-      const success = document.execCommand('copy'); helper.remove();
-      btn.textContent = success ? (btn.dataset.copied || 'Copied') : (btn.dataset.failed || 'Copy unavailable');
-    }
-    window.setTimeout(()=>btn.textContent=old,2300);
-  }));
+  // Publication copying is handled by showcase.js using the canonical permalink.
 })();
