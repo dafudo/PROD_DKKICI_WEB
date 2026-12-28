@@ -76,7 +76,18 @@
     ],
     "readUrl": "https://doi.org/10.5281/zenodo.23552127",
     "doi": "10.5281/zenodo.23552127",
-    "doiStatus": "author-provided"
+    "doiStatus": "author-provided",
+    "googlePlayId": "k3IfEgAAQBAJ",
+    "editionLinks": [
+      {
+        "label": "Google Play Books",
+        "url": "https://play.google.com/store/books/details?id=k3IfEgAAQBAJ"
+      }
+    ],
+    "googlePlaySeries": {
+      "id": "MjJ5HQAAABBKLM",
+      "title": "DKK Articles 2026"
+    }
   },
   {
     "slug": "from-media-audience-to-critical-citizen",
@@ -155,7 +166,14 @@
       "PSY031000",
       "LAN004000"
     ],
-    "zenodoUrl": "https://zenodo.org/records/23513807"
+    "zenodoUrl": "https://zenodo.org/records/23513807",
+    "googlePlayId": "3IweEgAAQBAJ",
+    "editionLinks": [
+      {
+        "label": "Google Play Books",
+        "url": "https://play.google.com/store/books/details?id=3IweEgAAQBAJ"
+      }
+    ]
   },
   {
     "slug": "from-emotion-recognition-to-social-competence",
@@ -231,7 +249,18 @@
       "EDU009000",
       "PSY004000"
     ],
-    "spotlight": false
+    "spotlight": false,
+    "googlePlayId": "iMAdEgAAQBAJ",
+    "editionLinks": [
+      {
+        "label": "Google Play Books",
+        "url": "https://play.google.com/store/books/details?id=iMAdEgAAQBAJ"
+      }
+    ],
+    "googlePlaySeries": {
+      "id": "MjJ5HQAAABBKLM",
+      "title": "DKK Articles 2026"
+    }
   },
   {
     "slug": "from-diagnostic-label-to-case-formulation",
@@ -288,7 +317,14 @@
     ],
     "readUrl": "https://zenodo.org/records/23460511",
     "doi": "10.5281/zenodo.23460511",
-    "spotlight": false
+    "spotlight": false,
+    "googlePlayId": "llMdEgAAQBAJ",
+    "editionLinks": [
+      {
+        "label": "Google Play Books",
+        "url": "https://play.google.com/store/books/details?id=llMdEgAAQBAJ"
+      }
+    ]
   },
   {
     "slug": "support-needs",
@@ -357,7 +393,11 @@
     ],
     "appleBooksId": "6824096092",
     "spotlight": false,
-    "coverSource": "author-provided"
+    "coverSource": "author-provided",
+    "googlePlaySeries": {
+      "id": "MjJ5HQAAABBKLM",
+      "title": "DKK Articles 2026"
+    }
   },
   {
     "slug": "from-case-description-to-diagnostic-hypothesis",
@@ -427,7 +467,11 @@
       }
     ],
     "appleBooksId": "6823856702",
-    "spotlight": false
+    "spotlight": false,
+    "googlePlaySeries": {
+      "id": "MjJ5HQAAABBKLM",
+      "title": "DKK Articles 2026"
+    }
   },
   {
     "slug": "family-context-risk-protection",
@@ -492,7 +536,11 @@
       }
     ],
     "doi": "10.5281/zenodo.23381111",
-    "spotlight": false
+    "spotlight": false,
+    "googlePlaySeries": {
+      "id": "MjJ5HQAAABBKLM",
+      "title": "DKK Articles 2026"
+    }
   },
   {
     "slug": "open-assertiveness",
@@ -556,7 +604,11 @@
         "url": "https://play.google.com/store/books/details?id=mZMaEgAAQBAJ"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "googlePlaySeries": {
+      "id": "MjJ5HQAAABBKLM",
+      "title": "DKK Articles 2026"
+    }
   },
   {
     "slug": "authority-without-authoritarianism",
@@ -620,7 +672,11 @@
         "url": "https://play.google.com/store/books/details?id=0voaEgAAQBAJ"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "googlePlaySeries": {
+      "id": "MjJ5HQAAABBKLM",
+      "title": "DKK Articles 2026"
+    }
   },
   {
     "slug": "fundamenty-motywacji",

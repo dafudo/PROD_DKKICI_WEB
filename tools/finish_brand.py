@@ -72,7 +72,24 @@ def translate_publications(page,lang):
             if cards:
                 heading = ('W przygotowaniu' if pl else 'Work in progress') if pending else 'Google Play Books'
                 anchor = 'in-progress' if pending else 'google-books'
-                shelves += '<div class="author-shelf" id="'+anchor+'"><h2>'+heading+'</h2><div>'+''.join(cards)+'</div></div>'
+                series_links = ''
+                if not pending:
+                    # The Google-hosted series may contain only some of the complete on-site shelf.
+                    series = {}
+                    for item in works:
+                        if item.get('status') != 'published' or not any(x['label'] == 'Zenodo' for x in item['links']):
+                            continue
+                        info = item.get('googlePlaySeries', {})
+                        series_id, series_title = info.get('id', ''), info.get('title', '')
+                        if re.fullmatch(r'[A-Za-z0-9_-]+', series_id) and series_title:
+                            series[series_id] = series_title
+                    series_links = ''.join(
+                        '<p><a href="https://play.google.com/store/books/series?id='+esc(series_id, quote=True)+
+                        '" target="_blank" rel="noopener noreferrer">'+
+                        esc(('Zobacz serię w Google Play: ' if pl else 'View series on Google Play: ')+series_title)+' ↗</a></p>'
+                        for series_id, series_title in series.items()
+                    )
+                shelves += '<div class="author-shelf" id="'+anchor+'"><h2>'+heading+'</h2>'+series_links+'<div>'+''.join(cards)+'</div></div>'
         replacement = ('<section class="gp-section" id="bookstores"><div class="container">'+
              shelves+'<div class="gp-section__top">'+
              '<h2>'+esc(title)+'</h2><p>'+esc(intro)+'</p></div>'+
